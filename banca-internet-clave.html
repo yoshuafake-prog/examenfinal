@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="imagen/BCP.ico">
+<title>BCP - Ingresa a Banca por Internet</title>
+<link rel="stylesheet" href="aux.css">
+<style>
+  .pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 6px 0 12px; }
+  .pad button { height: 46px; font-size: 18px; font-weight: 700; color: #0033a0; background: #eef3fc; border: 1px solid #d3dcf0; border-radius: 10px; cursor: pointer; transition: background 0.15s, transform 0.1s; }
+  .pad button:hover { background: #dbe6fb; }
+  .pad button:active { transform: scale(0.95); }
+  .pad .del { grid-column: span 5; font-size: 14px; color: #4a5568; }
+  .dots { display: flex; gap: 10px; height: 48px; align-items: center; padding: 0 14px; border: 1px solid #8a97b5; border-radius: 10px; background: #fff; }
+  .dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #8a97b5; transition: background 0.15s, border-color 0.15s; }
+  .dots i.on { background: #0033a0; border-color: #0033a0; }
+  .ax-field.has-error .dots { border-color: #d93025; }
+  .spin { display: none; width: 18px; height: 18px; border: 3px solid rgba(255,255,255,.5); border-top-color: #fff; border-radius: 50%; animation: sp 0.8s linear infinite; margin-right: 8px; }
+  .loading .spin { display: inline-block; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  .tips li { margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<header class="ax-header">
+  <a href="index.html" class="ax-logo"><span>&gt;</span>BCP<span>&gt;</span></a>
+  <nav class="ax-head-links">
+    <a href="index.html" class="hide-sm">Personas</a>
+    <a href="pymes.html" class="hide-sm">PyMES</a>
+    <a href="empresas.html" class="hide-sm">Empresas</a>
+    <a href="index.html" class="ax-head-btn">← Volver al inicio</a>
+  </nav>
+</header>
+
+
+<main class="ax-main">
+  <div class="ax-grid">
+    <section class="ax-card">
+      <h1 class="ax-title" style="font-size:28px">Ingresa a Banca por Internet</h1>
+      <p class="ax-lead" style="margin-bottom:22px;font-size:15px">Consulta tus saldos, paga tus servicios y transfiere dinero las 24 horas.</p>
+      <form id="frm" novalidate>
+        <div class="ax-field">
+          <label for="tipo">Ingresa con</label>
+          <select class="ax-select" id="tipo"><option>Tarjeta de débito</option><option>Tarjeta de crédito</option></select>
+        </div>
+        <div class="ax-field">
+          <label for="tarj">Número de tarjeta</label>
+          <input class="ax-input" id="tarj" type="text" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="off">
+          <p class="ax-error">Ingresa los 16 dígitos de tu tarjeta.</p>
+        </div>
+        <div class="ax-field">
+          <label>Clave de internet (6 dígitos)</label>
+          <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="pad" id="pad"></div>
+          <p class="ax-error">Ingresa tu clave de 6 dígitos con el teclado virtual.</p>
+        </div>
+        <button type="submit" class="ax-btn block" id="go"><span class="spin"></span><span id="goTxt">Ingresar</span></button>
+      </form>
+      <div class="ax-ok" id="ok" style="margin-top:16px"></div>
+      <p style="margin-top:18px;font-size:13px;color:#4a5568;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <a href="#" id="olvide" style="color:#1a56db;font-weight:700">¿Olvidaste tu clave?</a>
+        <span>¿Aún no eres cliente? <a href="abrir-cuenta.html" style="color:#1a56db;font-weight:700">Abre tu cuenta</a></span>
+      </p>
+      <p class="ax-note">Página de demostración: no se conecta con el BCP y no guarda ni envía lo que escribas.</p>
+    </section>
+
+    <section class="ax-card" style="background:#0a2a8a;color:#fff">
+      <h2 style="color:#fff">Consejos de seguridad</h2>
+      <ul class="ax-list tips">
+        <li style="color:#fff"><span class="tick" style="border-color:#fff;color:#fff">✓</span> Nunca compartas tu clave de internet ni tu clave de tarjeta con nadie.</li>
+        <li style="color:#fff"><span class="tick" style="border-color:#fff;color:#fff">✓</span> El banco nunca te pedirá tu clave por teléfono, correo ni mensajes.</li>
+        <li style="color:#fff"><span class="tick" style="border-color:#fff;color:#fff">✓</span> Verifica que estás en la dirección oficial antes de ingresar tus datos.</li>
+        <li style="color:#fff"><span class="tick" style="border-color:#fff;color:#fff">✓</span> Usa el teclado virtual y cierra tu sesión al terminar.</li>
+      </ul>
+      <div style="background:rgba(255,255,255,.12);border-radius:14px;padding:16px;font-size:13px;line-height:1.5">
+        <b>¿Prefieres la app?</b><br>También puedes operar desde la Banca Móvil BCP con tu huella o rostro.
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="ax-footer">
+  <span>Trabajo académico de Diseño y Desarrollo Web. Sitio de demostración inspirado en viabcp.com; no se envía ni se guarda ningún dato.</span>
+  <a href="index.html">← Volver al inicio</a>
+</footer>
+<script>
+
+function setErr(input, bad){ var f=input.closest('.ax-field'); if(f) f.classList.toggle('has-error', bad); return bad; }
+
+var clave='', dots=document.querySelectorAll('#dots i'), pad=document.getElementById('pad');
+function paint(){ dots.forEach(function(d,k){ d.classList.toggle('on', k<clave.length); }); }
+var nums=[0,1,2,3,4,5,6,7,8,9];
+for(var k=nums.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var t=nums[k]; nums[k]=nums[j]; nums[j]=t; }
+nums.forEach(function(n){
+  var b=document.createElement('button'); b.type='button'; b.textContent=n;
+  b.addEventListener('click',function(){ if(clave.length<6){ clave+=n; paint(); document.getElementById('dots').closest('.ax-field').classList.remove('has-error'); } });
+  pad.appendChild(b);
+});
+var del=document.createElement('button'); del.type='button'; del.className='del'; del.textContent='Borrar';
+del.addEventListener('click',function(){ clave=clave.slice(0,-1); paint(); });
+pad.appendChild(del);
+
+var tarj=document.getElementById('tarj');
+tarj.addEventListener('input',function(){
+  var d=tarj.value.replace(/\D/g,'').slice(0,16);
+  tarj.value=d.replace(/(\d{4})(?=\d)/g,'$1 ');
+});
+document.getElementById('olvide').addEventListener('click',function(e){
+  e.preventDefault();
+  var m=document.getElementById('ok'); m.style.background='#eef3fc'; m.style.borderColor='#1a56db'; m.style.color='#0033a0';
+  m.innerHTML='<strong>Recupera tu clave</strong>Para cambiarla, ingresa con tu tarjeta en un cajero BCP o desde la app. (Demostración)'; m.classList.add('show');
+});
+document.getElementById('frm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var bad=setErr(tarj, tarj.value.replace(/\D/g,'').length!==16);
+  var cf=document.getElementById('dots').closest('.ax-field'); cf.classList.toggle('has-error', clave.length!==6);
+  if(bad || clave.length!==6) return;
+  var btn=document.getElementById('go'), ok=document.getElementById('ok');
+  btn.classList.add('loading'); btn.disabled=true; document.getElementById('goTxt').textContent='Validando…'; ok.classList.remove('show');
+  setTimeout(function(){
+    btn.classList.remove('loading'); btn.disabled=false; document.getElementById('goTxt').textContent='Ingresar';
+    ok.style.background='#e8f7ee'; ok.style.borderColor='#16c784'; ok.style.color='#0d5c3a';
+    ok.innerHTML='<strong>Inicio de sesión de demostración</strong>Tarjeta terminada en '+tarj.value.slice(-4)+'. Esta página es un trabajo académico y no se conecta con el BCP real.';
+    ok.classList.add('show'); clave=''; paint();
+  },1200);
+});
+
+</script>
+</body>
+</html>

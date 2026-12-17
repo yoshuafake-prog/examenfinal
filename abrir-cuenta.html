@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="imagen/BCP.ico">
+<title>BCP - Abre tu Cuenta de Ahorros BCP con tu DNI</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --blue: #002a8d; --hero: #002691; --orange: #ff7800; --gray: #6b7280; --u: calc(100vw / 2531); }
+body { font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1a1a2e; background: #f2f4f8; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+
+/* ---------- barra superior ---------- */
+.top { position: relative; z-index: 3; height: 67px; background: var(--blue); display: flex; align-items: center; padding-left: max(24px, calc(152 * var(--u))); color: #fff; }
+.top .logo { width: 96px; height: 29px; display: block; }
+.top .logo svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.top .tag { margin-left: 16px; padding-left: 12px; border-left: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.9px; color: #dbe5ff; }
+.top .tag::before { content: "|"; margin-right: 8px; opacity: .8; }
+
+/* ---------- carrusel ---------- */
+.hero { position: relative; height: clamp(230px, 17.8vw, 460px); background: var(--hero); overflow: hidden; }
+.slide { position: absolute; inset: 0; background: var(--hero); opacity: 0; visibility: hidden; transition: opacity 0.7s ease, visibility 0s linear 0.7s; }
+.slide.on { opacity: 1; visibility: visible; transition: opacity 0.7s ease; }
+.art { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none; transform: translateX(40px); opacity: 0; transition: transform 0.9s ease 0.15s, opacity 0.9s ease 0.15s; }
+.slide.on .art { transform: none; opacity: 1; }
+.copy { position: absolute; left: clamp(70px, 31.5vw, 880px); top: 50%; transform: translateY(-46%); width: min(46vw, 560px); color: #fff; }
+.copy .ln, .copy p, .copy .go { opacity: 0; }
+.copy .ln { display: block; }
+.slide.on .copy .ln, .slide.on .copy p, .slide.on .copy .go { animation: textIn 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.slide.on .copy .ln:nth-child(1) { animation-delay: 0.35s; }
+.slide.on .copy .ln:nth-child(2) { animation-delay: 0.5s; }
+.slide.on .copy p { animation-delay: 0.7s; }
+.slide.on .copy .go { animation-delay: 0.9s; }
+@keyframes textIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.copy h2 { font-size: clamp(22px, 1.82vw, 46px); line-height: 1.16; font-weight: 500; letter-spacing: -0.3px; }
+.copy p { max-width: clamp(260px, 20vw, 440px); margin-top: 8px; font-size: clamp(12px, 0.62vw, 16px); line-height: 1.7; font-weight: 400; }
+.copy .go { display: inline-block; margin-top: 18px; padding: 0 clamp(18px, 1vw, 26px); height: clamp(34px, 1.9vw, 48px); line-height: clamp(34px, 1.9vw, 48px); border-radius: 30px; background: var(--orange); color: #fff; font-size: clamp(12px, 0.7vw, 16px); font-weight: 600; transition: background 0.2s, transform 0.2s, box-shadow 0.2s; }
+.copy .go:hover { background: #f06e00; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(255, 120, 0, 0.35); }
+.slide.light { background: #d2ecff; }
+.slide.light .copy { color: #0a2d8f; }
+.slide.light .copy p { color: #1a3a9a; }
+.hero.light .arrow { background: rgba(255, 255, 255, 0.92); color: #0a2d8f; }
+.hero.light .arrow:hover { background: #fff; }
+html { scroll-behavior: smooth; }
+.arrow { position: absolute; top: 50%; z-index: 4; width: 56px; height: 56px; margin-top: -28px; border: 0; border-radius: 50%; background: rgba(153, 168, 211, 0.85); color: #0a2d8f; display: flex; align-items: center; justify-content: center; transition: background 0.2s, transform 0.2s; }
+.arrow:hover { background: #b8c4e8; transform: scale(1.08); }
+.arrow svg { width: 22px; height: 22px; }
+.arrow.prev { left: 2%; } .arrow.next { right: 2%; }
+.ctrl { display: flex; align-items: center; justify-content: center; gap: 8px; height: 70px; }
+.ctrl .dot { width: 10px; height: 10px; border: 0; border-radius: 6px; background: #d5d9e2; padding: 0; transition: width 0.4s ease, background 0.4s ease; }
+.ctrl .dot.on { width: 32px; background: #3d77ff; }
+.ctrl .pause { margin-left: 16px; width: 26px; height: 26px; border: 0; background: none; color: #6b7280; display: flex; align-items: center; justify-content: center; }
+.ctrl .pause svg { width: 18px; height: 18px; }
+
+/* ---------- tipos de cuenta ---------- */
+.types { padding: 8px 0 70px; }
+.types h2 { text-align: center; font-size: 31px; font-weight: 500; color: var(--blue); margin: 24px 0 62px; }
+.grid { width: 94%; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; align-items: start; }
+.card { background: #fff; border-radius: 14px; padding: 42px 28px 0; box-shadow: 0 10px 34px rgba(60, 90, 170, 0.12); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(60, 90, 170, 0.2); }
+.card h3 { font-size: 19px; font-weight: 600; color: var(--blue); }
+.card .desc { margin-top: 13px; min-height: 64px; font-size: 13.5px; line-height: 1.45; color: #5d6676; }
+.card .desc b { color: #1f2937; font-weight: 700; }
+.cost { margin-top: 18px; min-height: 56px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.cost .lbl { display: block; font-size: 14px; color: #1f2937; }
+.cost strong { display: block; margin-top: 6px; font-size: clamp(13px, 0.95vw, 15px); font-weight: 700; color: #111827; }
+.btn-open { flex: none; padding: 0 12px; height: 34px; line-height: 34px; border-radius: 18px; background: var(--orange); color: #fff; font-size: 12px; font-weight: 500; transition: background 0.2s, transform 0.2s; }
+.btn-open:hover { background: #f06e00; transform: scale(1.05); }
+.note { margin-top: 8px; font-size: 9.5px; line-height: 1.3; color: #6b7280; }
+.note.ph { visibility: hidden; }
+.more { margin: 22px -12px 0; width: calc(100% + 24px); height: 56px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; background: none; border: 0; border-top: 1px solid #e5e7eb; font-size: 14px; color: #8a8f99; text-align: left; }
+.more svg { width: 18px; height: 18px; color: var(--orange); transition: transform 0.35s ease; }
+.card.open .more svg { transform: rotate(180deg); }
+.panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s ease; }
+.card.open .panel { grid-template-rows: 1fr; }
+.panel-in { overflow: hidden; }
+.det { padding: 2px 0 14px; }
+.det h4 { display: flex; align-items: center; gap: 9px; font-size: 14.5px; font-weight: 700; color: #111a33; margin-bottom: 8px; }
+.det h4 svg { width: 16px; height: 16px; flex: none; color: #1a2540; }
+.det p { margin: 0 0 8px 25px; font-size: 12px; line-height: 1.5; color: #6b7280; }
+.det:last-child { padding-bottom: 20px; }
+
+/* ---------- preguntas frecuentes ---------- */
+.faq { background: #fff; padding: 56px 0 56px; }
+.faq h2 { text-align: center; font-size: 24px; font-weight: 700; color: var(--blue); margin-bottom: 18px; }
+.faq-list { width: min(838px, 90vw); margin: 0 auto; }
+.faq-item { margin-bottom: 12px; }
+.faq-q { width: 100%; min-height: 62px; padding: 0 22px 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; background: #f3f4f6; border: 0; border-radius: 8px; text-align: left; font-size: 15.5px; font-weight: 700; color: var(--blue); transition: background 0.2s; }
+.faq-q:hover { background: #eceef3; }
+.faq-q svg { flex: none; width: 20px; height: 20px; color: #7b8190; transition: transform 0.35s ease; }
+.faq-item.open .faq-q svg { transform: rotate(180deg); }
+.faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s ease; }
+.faq-item.open .faq-a { grid-template-rows: 1fr; }
+.faq-a > div { overflow: hidden; }
+.faq-a p { padding: 18px 16px 46px; font-size: 14px; line-height: 1.75; color: #2f3340; opacity: 0; transform: translateY(-6px); transition: opacity 0.4s ease 0.1s, transform 0.4s ease 0.1s; }
+.faq-item.open .faq-a p { opacity: 1; transform: none; }
+.faq-a p a { color: #ff7800; font-weight: 600; }
+.faq-a p a:hover { text-decoration: underline; }
+.legal { text-align: center; color: #1f2937; }
+.legal .l1 { margin-top: 58px; font-size: 14px; }
+.legal .l2 { margin-top: 42px; font-size: 11.5px; line-height: 1.6; }
+.legal a { color: var(--orange); }
+.legal a:hover { text-decoration: underline; }
+
+/* ---------- pie ---------- */
+.foot { background: #fff; border-top: 1px solid #c7d1dd; padding: 26px 0 22px; }
+.foot-in { width: min(1020px, 90vw); margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; color: #6b7280; font-size: 13.5px; }
+.foot svg { width: 70px; height: 21px; display: block; margin-bottom: 6px; }
+
+/* ---------- aparición al hacer scroll ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease var(--d, 0ms), transform 0.7s ease var(--d, 0ms), box-shadow 0.3s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.card.reveal.in:hover { transform: translateY(-5px); transition-delay: 0ms; }
+
+@media (max-width: 1400px) { .cost { min-height: 74px; } }
+@media (min-width: 1900px) { .card .desc { min-height: 43px; } .cost { min-height: 0; } }
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero { height: 420px; }
+  .art { height: 55%; top: auto; bottom: 0; }
+  .copy { left: 24px; right: 24px; width: auto; top: 22px; transform: none; }
+  .arrow { width: 40px; height: 40px; margin-top: 0; top: auto; bottom: 20px; }
+  .arrow svg { width: 18px; height: 18px; }
+  .top .tag { font-size: 12px; margin-left: 10px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="index.html" class="logo" aria-label="BCP">
+    <svg viewBox="0 0 92 28" role="img" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 4 L8.600 10.200" stroke="#fff" stroke-width="5.200"/><path d="M8.600 10.200 L12 14 L3.800 24" stroke="#ff7800" stroke-width="5.200"/><path d="M75.500 4 L80.600 10.200" stroke="#fff" stroke-width="5.200"/><path d="M80.600 10.200 L84 14 L75.800 24" stroke="#ff7800" stroke-width="5.200"/></g><text x="17" y="22" textLength="55" lengthAdjust="spacingAndGlyphs" font-family="'Arial Black','Segoe UI',Arial,sans-serif" font-size="24" font-weight="900" font-style="italic" fill="#fff">BCP</text></svg>
+  </a>
+  <span class="tag">Cuenta de Ahorros BCP</span>
+</header>
+
+<section class="hero" id="hero" aria-roledescription="carrusel">
+  <div class="slide on">
+    <img class="art" src="imagen/abrir-hero.png" alt="">
+    <div class="copy"><h2><span class="ln">¡Ahorra y gana</span><span class="ln">todos los meses!</span></h2><p>Abre tu cuenta gratis y participa en nuestras promociones mensuales</p><a href="abrir-cuenta-datos.html" class="go">Ábrela aquí</a></div>
+  </div>
+  <div class="slide light">
+    <img class="art" src="imagen/abrir-hero-2.png" alt="">
+    <div class="copy"><h2><span class="ln">Abre tu cuenta de</span><span class="ln">ahorros desde casa 24/7</span></h2><p>Hazlo gratis, en pocos pasos y solo con tu DNI.</p><a href="#tipos" class="go">Elige tu Cuenta</a></div>
+  </div>
+  <button type="button" class="arrow prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="arrow next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</section>
+<div class="ctrl" id="ctrl">
+  <button type="button" class="dot on" aria-label="Ir a la diapositiva 1"></button>
+  <button type="button" class="dot" aria-label="Ir a la diapositiva 2"></button>
+  <button type="button" class="pause" id="pause" aria-label="Pausar"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.500" height="16" rx="1"/><rect x="13.500" y="4" width="4.500" height="16" rx="1"/></svg></button>
+</div>
+
+<section class="types" id="tipos">
+  <h2>¿Qué tipo de cuenta necesitas?</h2>
+  <div class="grid">
+      <article class="card reveal" style="--d:0ms">
+        <h3>Cuenta Digital</h3>
+        <p class="desc">Operaciones sin costo en Banca por Internet, App Banca Móvil BCP y Cajeros BCP.</p>
+        <div class="cost"><div><span class="lbl">Costo de mantenimiento</span><strong>Sin costo</strong></div><a href="abrir-cuenta-datos.html" class="btn-open">Abrir Cuenta</a></div>
+        <p class="note ph" aria-hidden="true">&nbsp;</p>
+        <button type="button" class="more" aria-expanded="false"><span class="txt">Ver más</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="panel"><div class="panel-in"><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM4.500 8v12h15V8M9 20v-6h6v6"/></svg>Ventanillas</h4><p>Comisión por operación: 1 depósito sin costo al mes. S/ 9.00 o $ 3.60 por cada depósito adicional o retiro.</p></div><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="6.500" y="7.500" width="11" height="5"/><path d="M8 16h8"/></svg>Cajeros</h4><p>Cajeros BCP: depósitos y retiros sin costo a nivel nacional.</p><p>Cajeros de otras instituciones: S/ 20.00 o $ 6.60 por cada retiro a nivel nacional.</p></div><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>Agentes</h4><p>Comisión por operación: depósitos y retiros sin costo.</p></div><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 16l8-8"/><circle cx="8.600" cy="8.600" r="1" fill="currentColor"/><circle cx="15.400" cy="15.400" r="1" fill="currentColor"/></svg>Tasa de interés</h4><p>Esta cuenta no genera intereses.</p></div></div></div>
+      </article>
+      <article class="card reveal" style="--d:90ms">
+        <h3>Cuenta Sueldo</h3>
+        <p class="desc">Solo para <b>trabajadores dependientes</b> que deseen recibir su sueldo con nosotros.</p>
+        <div class="cost"><div><span class="lbl">Costo de mantenimiento</span><strong>Sin costo</strong></div><a href="abrir-cuenta-datos.html" class="btn-open">Abrir Cuenta</a></div>
+        <p class="note ph" aria-hidden="true">&nbsp;</p>
+        <button type="button" class="more" aria-expanded="false"><span class="txt">Ver más</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="panel"><div class="panel-in"><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM4.500 8v12h15V8M9 20v-6h6v6"/></svg>Ventanillas</h4><p>Comisión por operación: depósitos y retiros sin costo.</p></div><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="6.500" y="7.500" width="11" height="5"/><path d="M8 16h8"/></svg>Cajeros</h4><p>Cajeros BCP: depósitos y retiros sin costo a nivel nacional.</p><p>Cajeros de otros bancos: S/ 20.00 o $ 6.60 por cada retiro a nivel nacional.</p></div><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>Agentes</h4><p>Comisión por operación: depósitos y retiros sin costo.</p></div><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 16l8-8"/><circle cx="8.600" cy="8.600" r="1" fill="currentColor"/><circle cx="15.400" cy="15.400" r="1" fill="currentColor"/></svg>Tasa de interés</h4><p>Esta cuenta no genera intereses.</p></div><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 11l4-1 3 .5 4.500-2 3 1.500 4 1v5l-5 3-3.500-1.500-3 .5-4.500-2z"/><path d="M9 13l2 2"/></svg>Beneficio adicional</h4><p>Obtén descuentos de hasta 70% en diversos locales; accede a Adelanto de Sueldo; y obtén mejores tasas en préstamos, tarjetas de crédito y más.</p></div></div></div>
+      </article>
+      <article class="card reveal" style="--d:180ms">
+        <h3>Cuenta Premio</h3>
+        <p class="desc">Ahorra y participa en 2 sorteos anuales de S/ 1 millón y 1 sorteo mensual de S/ 20,000.</p>
+        <div class="cost"><div><span class="lbl">Costo de mantenimiento</span><strong>S/ 10.00 o $ 3.77</strong></div><a href="abrir-cuenta-datos.html" class="btn-open">Abrir Cuenta</a></div>
+        <p class="note">Sin costo para saldos mayores a S/ 1,500 o $ 500.</p>
+        <button type="button" class="more" aria-expanded="false"><span class="txt">Ver más</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="panel"><div class="panel-in"><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM4.500 8v12h15V8M9 20v-6h6v6"/></svg>Ventanillas</h4><p>Comisión por operación: 2 depósitos y 2 retiros sin costo al mes. S/ 9.00 o $ 3.60 por cada depósito o retiro adicional.</p></div><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="6.500" y="7.500" width="11" height="5"/><path d="M8 16h8"/></svg>Cajeros</h4><p>Cajeros BCP: depósitos y retiros sin costo a nivel nacional.</p><p>Cajeros de otras instituciones: S/ 20.00 o $ 6.60 por cada retiro a nivel nacional.</p></div><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>Agentes</h4><p>Comisión por operación: depósitos y retiros sin costo.</p></div><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 16l8-8"/><circle cx="8.600" cy="8.600" r="1" fill="currentColor"/><circle cx="15.400" cy="15.400" r="1" fill="currentColor"/></svg>Tasa de interés</h4><p>Soles: de 0.25% a 1.00%.<br>Dólares: de 0.10% a 0.15%.</p></div><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 11l4-1 3 .5 4.500-2 3 1.500 4 1v5l-5 3-3.500-1.500-3 .5-4.500-2z"/><path d="M9 13l2 2"/></svg>Beneficio adicional</h4><p>Participa de los dos sorteos anuales de S/ 1 millón y un sorteo mensual de S/ 20 mil. A mayor monto ahorrado en tu cuenta, mayores oportunidades.</p></div></div></div>
+      </article>
+      <article class="card reveal" style="--d:270ms">
+        <h3>Cuenta Ilimitada</h3>
+        <p class="desc">Operaciones ilimitadas sin costo en todos los canales a nivel nacional.</p>
+        <div class="cost"><div><span class="lbl">Costo de mantenimiento</span><strong>S/12.00 o $ 4.80 al mes</strong></div><a href="abrir-cuenta-datos.html" class="btn-open">Abrir Cuenta</a></div>
+        <p class="note ph" aria-hidden="true">&nbsp;</p>
+        <button type="button" class="more" aria-expanded="false"><span class="txt">Ver más</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="panel"><div class="panel-in"><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM4.500 8v12h15V8M9 20v-6h6v6"/></svg>Ventanillas</h4><p>Comisión por operación: depósitos y retiros sin costo.</p></div><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="6.500" y="7.500" width="11" height="5"/><path d="M8 16h8"/></svg>Cajeros</h4><p>Cajeros BCP: depósitos y retiros sin costo a nivel nacional.</p><p>Cajeros de otras instituciones: depósitos y retiros sin costo a nivel nacional.</p></div><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>Agentes</h4><p>Comisión por operación: depósitos y retiros sin costo.</p></div><div class="det"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 16l8-8"/><circle cx="8.600" cy="8.600" r="1" fill="currentColor"/><circle cx="15.400" cy="15.400" r="1" fill="currentColor"/></svg>Tasa de interés</h4><p>Esta cuenta no genera intereses.</p></div></div></div>
+      </article>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq-list">
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span>¿Qué es una cuenta de ahorros BCP?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><div><p>Es una cuenta donde el cliente puede ahorrar su dinero haciendo depósitos y retirarlo para sus gastos según lo necesite. Además, algunas de estas cuentas brindan tasas de interés con lo cual el dinero del titular de la cuenta crece con el tiempo.</p></div></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span>¿Qué diferencia hay entre cuenta bancaria y cuenta de ahorros?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><div><p>Las cuentas de ahorros son un tipo de cuenta bancaria. Existen diversos tipos de cuentas bancarias como las cuentas de ahorros y las cuentas corrientes.</p></div></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span>¿Cuáles son los tipos de cuentas de ahorros BCP?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><div><p>Tenemos 4 tipos de cuentas de ahorros: Cuenta Digital, la cual no cobra mantenimiento; Cuenta Premio, la cual te permite ganar intereses y participar en sorteos de premios en efectivo; Cuenta Ilimitada, la cual te permite hacer todo tipo de operaciones en cualquier canal sin ningún costo; y Cuenta Sueldo, la cual es una cuenta exclusiva para trabajadores dependientes con el objetivo de que reciban su sueldo en esta y puedan acceder a diversos beneficios como descuentos en diversos locales y tasas preferenciales en diversos productos bancarios.</p></div></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span>¿Qué cuentas de ahorros cobran mantenimiento?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><div><p>Tenemos 2 cuentas de ahorros que cobran mantenimiento: Cuenta Premio, la cual cobra S/ 10.00 o $ 3.77 al mes (este cobro es exonerado siempre y cuando mantengas un saldo mayor a S/ 1,500 o $ 500); y Cuenta Ilimitada, la cual cobra S/ 12.00 o $ 4.80 al mes.</p></div></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span>¿Cómo abrir una cuenta de ahorros BCP?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><div><p>Para abrir una cuenta de ahorros, solo deberas ingresar a la web www.abretucuenta.viabcp.com, elegir el tipo de cuenta de ahorros que deseas abrir, completar tus datos y listo. Podrás empezar a usarla inmediatamente.</p></div></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span>¿Qué diferencia hay entre una cuenta corriente y una cuenta de ahorros?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><div><p>La diferencia entre una cuenta corriente y una cuenta de ahorros es que la cuenta corriente es un tipo de cuenta para uso de empresas, mientras que la cuenta de ahorros es un tipo de cuenta para uso de personas.</p></div></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false"><span>¿Cómo puedo cancelar mi cuenta de ahorros?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><div><p>Puedes cancelar cualquier cuenta de ahorros individual de forma fácil y rápida a través de nuestra web de cancelación. Solo debes ingresar a la página de <a href="cancela-tu-producto.html">Cancelación de cuentas</a> y seguir los pasos. Recuerda que tu cuenta no debe tener deudas pendientes para completar el proceso.</p></div></div></div>
+  </div>
+  <div class="legal">
+    <p class="l1">Términos y condiciones de los sorteos de Cuenta Premio <a href="sorteos-y-promociones.html">aquí</a>.</p>
+    <p class="l2">Tarifario, condiciones y restricciones en <a href="cuentas.html">https://www.viabcp.com/cuentas</a><br>BCP Sede Central. Centenario 156, La Molina 15026, Perú</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <svg viewBox="0 0 92 28" aria-hidden="true"><g fill="none" stroke="#acb2bd" stroke-width="5.200" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 4 L12 14 L3.800 24"/><path d="M75.500 4 L84 14 L75.800 24"/></g><text x="17" y="22" textLength="55" lengthAdjust="spacingAndGlyphs" font-family="'Arial Black','Segoe UI',Arial,sans-serif" font-size="24" font-weight="900" font-style="italic" fill="#acb2bd">BCP</text></svg>
+      <span>©2026 Cuenta de Ahorros | Todos los derechos reservados</span>
+    </div>
+    <span>Banca por teléfono: (01) 311-9898</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ----- carrusel -----
+  var slides = [].slice.call(document.querySelectorAll('.slide')), dots = [].slice.call(document.querySelectorAll('.dot'));
+  var cur = 0, playing = true, timer = null;
+  function show(i) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach(function (s, k) { s.classList.toggle('on', k === cur); });
+    dots.forEach(function (d, k) { d.classList.toggle('on', k === cur); });
+    document.getElementById('hero').classList.toggle('light', slides[cur].classList.contains('light'));
+  }
+  function start() { stop(); if (playing) timer = setInterval(function () { show(cur + 1); }, 6000); }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+  document.querySelector('.prev').addEventListener('click', function () { show(cur - 1); start(); });
+  document.querySelector('.next').addEventListener('click', function () { show(cur + 1); start(); });
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); start(); }); });
+  var pb = document.getElementById('pause');
+  pb.addEventListener('click', function () {
+    playing = !playing;
+    pb.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
+    pb.innerHTML = playing
+      ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="13.5" y="4" width="4.5" height="16" rx="1"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>';
+    playing ? start() : stop();
+  });
+  start();
+
+  // ----- "Ver más / Ver menos" de cada cuenta -----
+  document.querySelectorAll('.more').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var card = b.closest('.card'), open = card.classList.toggle('open');
+      b.querySelector('.txt').textContent = open ? 'Ver menos' : 'Ver más';
+      b.setAttribute('aria-expanded', open);
+    });
+  });
+
+  // ----- preguntas frecuentes -----
+  document.querySelectorAll('.faq-q').forEach(function (q) {
+    q.addEventListener('click', function () {
+      var it = q.closest('.faq-item'), open = it.classList.toggle('open');
+      q.setAttribute('aria-expanded', open);
+    });
+  });
+
+  // ----- aparición al hacer scroll -----
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.15 });
+    els.forEach(function (e) { io.observe(e); });
+  } else { els.forEach(function (e) { e.classList.add('in'); }); }
+})();
+</script>
+</body>
+</html>

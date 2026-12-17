@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="imagen/BCP.ico">
+<title>BCP - Abrir una cuenta</title>
+<link rel="stylesheet" href="aux.css">
+</head>
+<body>
+<header class="ax-header">
+  <a href="index.html" class="ax-logo"><span>&gt;</span>BCP<span>&gt;</span></a>
+  <nav class="ax-head-links">
+    <a href="index.html" class="hide-sm">Personas</a>
+    <a href="pymes.html" class="hide-sm">PyMES</a>
+    <a href="empresas.html" class="hide-sm">Empresas</a>
+    <a href="banca-internet.html" class="ax-head-btn">Banca por Internet</a>
+  </nav>
+</header>
+
+<main class="ax-main">
+  <div class="ax-grid">
+    <section>
+      <span class="ax-tag">Sorteo</span>
+      <h1 class="ax-title">Abre tu cuenta 100% online</h1>
+      <p class="ax-lead">Ábrela en minutos desde tu celular o computadora, sin ir a una agencia y sin papeleo.</p>
+      <ul class="ax-list">
+        <li><span class="tick">✓</span> Solo necesitas tu DNI y un celular.</li>
+        <li><span class="tick">✓</span> Elige la cuenta que mejor se adapta a ti.</li>
+        <li><span class="tick">✓</span> Participa en los sorteos <a href="sorteo.html" style="color:#1a56db;font-weight:700">Tus ahorros te premian</a>.</li>
+      </ul>
+      <div class="ax-steps">
+        <div class="ax-step"><b>1</b><p>Completa tus datos personales.</p></div>
+        <div class="ax-step"><b>2</b><p>Elige el tipo de cuenta.</p></div>
+        <div class="ax-step"><b>3</b><p>Confirma y recibe tu número de cuenta.</p></div>
+      </div>
+    </section>
+
+    <section class="ax-card">
+      <h2>Solicita tu cuenta</h2>
+      <form id="frm" novalidate>
+        <div class="ax-field">
+          <label for="nom">Nombres y apellidos</label>
+          <input class="ax-input" id="nom" type="text" autocomplete="off">
+          <p class="ax-error">Ingresa tu nombre completo.</p>
+        </div>
+        <div class="ax-row">
+          <div class="ax-field">
+            <label for="dni">DNI</label>
+            <input class="ax-input" id="dni" type="text" inputmode="numeric" maxlength="8" autocomplete="off">
+            <p class="ax-error">El DNI tiene 8 dígitos.</p>
+          </div>
+          <div class="ax-field">
+            <label for="cel">Celular</label>
+            <input class="ax-input" id="cel" type="text" inputmode="numeric" maxlength="9" autocomplete="off">
+            <p class="ax-error">Ingresa un celular de 9 dígitos que empiece con 9.</p>
+          </div>
+        </div>
+        <div class="ax-field">
+          <label for="mail">Correo electrónico</label>
+          <input class="ax-input" id="mail" type="email" autocomplete="off">
+          <p class="ax-error">Ingresa un correo válido.</p>
+        </div>
+        <div class="ax-field">
+          <label for="tipo">Tipo de cuenta</label>
+          <select class="ax-select" id="tipo">
+            <option value="">Selecciona una opción</option>
+            <option>Cuenta de ahorros</option>
+            <option>Cuenta digital</option>
+            <option>Cuenta sueldo</option>
+          </select>
+          <p class="ax-error">Elige un tipo de cuenta.</p>
+        </div>
+        <label class="ax-check"><input type="checkbox" id="acepto"> Declaro conocer que esta información será utilizada únicamente para los fines de este proceso.</label>
+        <p class="ax-error" id="errAcepto" style="margin:-10px 0 14px">Debes aceptar para continuar.</p>
+        <button type="submit" class="ax-btn block">Abrir mi cuenta</button>
+      </form>
+      <div class="ax-ok" id="ok"></div>
+      <p class="ax-note">Formulario de demostración: los datos no se envían ni se almacenan.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="ax-footer">
+  <span>Trabajo académico de Diseño y Desarrollo Web. Sitio de demostración inspirado en viabcp.com; no se envía ni se guarda ningún dato.</span>
+  <a href="index.html">← Volver al inicio</a>
+</footer>
+<script>
+
+function setErr(input, bad){ var f=input.closest('.ax-field'); if(f) f.classList.toggle('has-error', bad); return bad; }
+function onlyDigits(el, max){ el.addEventListener('input', function(){ el.value = el.value.replace(/\D/g,'').slice(0,max); }); }
+
+onlyDigits(document.getElementById('dni'),8);
+onlyDigits(document.getElementById('cel'),9);
+document.getElementById('frm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var nom=document.getElementById('nom'), dni=document.getElementById('dni'), cel=document.getElementById('cel'),
+      mail=document.getElementById('mail'), tipo=document.getElementById('tipo'), ok=document.getElementById('acepto');
+  var bad=false;
+  bad=setErr(nom, nom.value.trim().split(/\s+/).length<2) || bad;
+  bad=setErr(dni, dni.value.length!==8) || bad;
+  bad=setErr(cel, !/^9\d{8}$/.test(cel.value)) || bad;
+  bad=setErr(mail, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) || bad;
+  bad=setErr(tipo, !tipo.value) || bad;
+  document.getElementById('errAcepto').style.display = ok.checked ? 'none' : 'block';
+  if(bad || !ok.checked) return;
+  var n=nom.value.trim().split(/\s+/)[0];
+  var msg=document.getElementById('ok');
+  msg.innerHTML='<strong>¡Listo, '+n+'!</strong>Recibimos tu solicitud de <b>'+tipo.value.toLowerCase()+'</b>. Te contactaremos al celular terminado en '+cel.value.slice(-3)+'. (Demostración)';
+  msg.classList.add('show'); this.style.display='none';
+});
+document.getElementById('errAcepto').style.display='none';
+
+</script>
+</body>
+</html>

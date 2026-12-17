@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="imagen/BCP.ico">
+<title>BCP - Banca por Internet</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body { display: flex; min-height: 100vh; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1a1a2e; background: #fff; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- panel azul con la ilustración ---------- */
+.lg-side { position: relative; flex: 0 0 33.5%; min-height: 100vh; background: #022b95; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.lg-logo { position: absolute; top: 20px; left: 26px; width: 92px; height: 28px; display: block; }
+.lg-logo svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.lg-art { width: min(84%, 420px); height: auto; max-height: 78vh; object-fit: contain; animation: lgFloat 5s ease-in-out infinite; }
+@keyframes lgFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+/* ---------- lado derecho ---------- */
+.lg-main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 0 24px; }
+.lg-timer { position: absolute; top: 24px; right: 28px; display: flex; align-items: center; gap: 10px; font-size: 14px; color: #222; }
+.lg-timer b { font-weight: 700; }
+.lg-timer #seg { display: inline-block; min-width: 2.1ch; text-align: right; font-weight: 700; font-size: 16px; }
+.lg-timer svg { width: 22px; height: 22px; flex: none; }
+.lg-timer.warn #seg { color: #d93025; }
+.lg-back { position: absolute; top: 56px; left: 18px; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #ff7800; }
+.lg-back svg { width: 15px; height: 15px; transition: transform 0.2s; }
+.lg-back:hover svg { transform: translateX(-4px); }
+
+.lg-box { width: 100%; max-width: 330px; margin-top: 108px; text-align: center; }
+.lg-box > * { opacity: 0; animation: lgUp 0.6s ease forwards; }
+.lg-box h1 { font-size: 22px; font-weight: 600; color: #0033a0; animation-delay: 0.05s; }
+.lg-box .sub { margin-top: 8px; font-size: 14px; color: #222; animation-delay: 0.15s; }
+.lg-sel { position: relative; margin-top: 30px; text-align: left; animation-delay: 0.28s; }
+.lg-btn-card { width: 100%; display: flex; align-items: center; gap: 14px; padding: 11px 16px; background: #fff; border: 1px solid #bfc4cc; border-radius: 8px; cursor: pointer; font: inherit; text-align: left; transition: border-color 0.2s, box-shadow 0.2s; }
+.lg-btn-card:hover, .lg-sel.open .lg-btn-card { border-color: #0a47f0; box-shadow: 0 0 0 3px rgba(10, 71, 240, 0.12); }
+.lg-av { flex: none; width: 32px; height: 32px; border-radius: 6px; background: #d2d5dc; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.lg-who { flex: 1; min-width: 0; }
+.lg-who strong { display: block; font-size: 14px; font-weight: 600; color: #1a1a2e; }
+.lg-who small { display: block; margin-top: 2px; font-size: 11px; color: #6b7280; }
+.lg-caret { flex: none; width: 14px; height: 14px; color: #4b5563; transition: transform 0.25s; }
+.lg-sel.open .lg-caret { transform: rotate(180deg); }
+.lg-list { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 5; list-style: none; background: #fff; border: 1px solid #d5d9e0; border-radius: 8px; box-shadow: 0 12px 28px rgba(0, 20, 80, 0.14); padding: 6px; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; }
+.lg-sel.open .lg-list { opacity: 1; visibility: visible; transform: none; transition: opacity 0.2s, transform 0.2s; }
+.lg-list li a, .lg-list li button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px; border: 0; border-radius: 6px; background: none; font: inherit; text-align: left; cursor: pointer; }
+.lg-list li a:hover, .lg-list li button:hover { background: #f1f4fa; }
+.lg-list .other { color: #0a47f0; font-size: 13px; font-weight: 600; }
+.lg-list hr { border: 0; border-top: 1px solid #e5e7eb; margin: 4px 6px; }
+.lg-go { display: block; width: 190px; height: 36px; margin: 32px auto 0; line-height: 36px; background: #ff7800; color: #fff; font-size: 14px; font-weight: 700; border-radius: 18px; text-align: center; transition: background 0.2s, transform 0.2s, box-shadow 0.2s; animation-delay: 0.4s; }
+.lg-go:hover { background: #f06e00; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(255, 120, 0, 0.3); }
+.lg-go:active { transform: scale(0.97); }
+@keyframes lgUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- pie ---------- */
+.lg-foot { margin-top: auto; width: 100%; max-width: 640px; padding: 0 0 18px; text-align: center; color: #7b8190; font-size: 10.5px; line-height: 1.55; }
+.lg-foot .safe { display: flex; align-items: flex-start; justify-content: center; gap: 8px; max-width: 520px; margin: 0 auto 8px; }
+.lg-foot .safe svg { flex: none; width: 11px; height: 11px; margin-top: 3px; }
+.lg-foot .line { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; border-top: 1px solid #e5e7eb; padding-top: 8px; }
+.lg-foot .line span { padding: 0 12px; }
+.lg-foot .line span + span { border-left: 1px solid #d5d9e0; }
+
+@media (max-width: 900px) {
+  body { flex-direction: column; }
+  .lg-side { flex: none; min-height: 0; height: 150px; }
+  .lg-art { display: none; }
+  .lg-box { margin-top: 78px; }
+  .lg-timer { right: 16px; font-size: 12px; }
+  .lg-main { min-height: calc(100vh - 150px); }
+}
+@media (prefers-reduced-motion: reduce) { .lg-art, .lg-box > * { animation: none; opacity: 1; } }
+</style>
+</head>
+<body>
+
+<aside class="lg-side">
+  <a href="index.html" class="lg-logo" aria-label="BCP">
+    <svg viewBox="0 0 92 28" role="img" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4 L8.6 10.2" stroke="#fff" stroke-width="5.2"/><path d="M8.6 10.2 L12 14 L3.8 24" stroke="#ff7800" stroke-width="5.2"/><path d="M75.5 4 L80.6 10.2" stroke="#fff" stroke-width="5.2"/><path d="M80.6 10.2 L84 14 L75.8 24" stroke="#ff7800" stroke-width="5.2"/></g><text x="17" y="22" textLength="55" lengthAdjust="spacingAndGlyphs" font-family="'Arial Black','Segoe UI',Arial,sans-serif" font-size="24" font-weight="900" font-style="italic" fill="#fff">BCP</text></svg>
+  </a>
+  <img class="lg-art" src="imagen/login-ilustracion.png" alt="Ilustración de Banca por Internet">
+</aside>
+
+<main class="lg-main">
+  <div class="lg-timer" id="timer" role="timer">
+    <span>Esta ventana se <b>cerrará</b> en <span id="seg">180</span> segundos</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 13.500V9.500M9.500 2.500h5M12 2.500v3M18.500 6l1.200-1.200"/></svg>
+  </div>
+
+  <a href="index.html" class="lg-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>Volver</a>
+
+  <section class="lg-box">
+    <h1>Home Banking</h1>
+    <p class="sub">Banca por Internet</p>
+
+    <div class="lg-sel" id="sel">
+      <button type="button" class="lg-btn-card" id="selBtn" aria-haspopup="listbox" aria-expanded="false">
+        <span class="lg-av">BC</span>
+        <span class="lg-who"><strong id="selName">BCP</strong><small id="selDoc">DNI ******70</small></span>
+        <svg class="lg-caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 9l7 8 7-8z"/></svg>
+      </button>
+      <ul class="lg-list" id="selList" role="listbox">
+        <li><button type="button" data-name="BCP" data-doc="DNI ******70"><span class="lg-av">BC</span><span class="lg-who"><strong>BCP</strong><small>DNI ******70</small></span></button></li>
+        <li><hr></li>
+        <li><a href="banca-internet-clave.html" class="other">Ingresar con otra tarjeta o documento</a></li>
+      </ul>
+    </div>
+
+    <a href="banca-internet-clave.html" class="lg-go">Continuar</a>
+  </section>
+
+  <footer class="lg-foot">
+    <p class="safe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2h1v11H5V10zm2 0h8V8a4 4 0 0 0-8 0z"/></svg><span>Esta es una página segura del BCP. Si tienes dudas sobre la autenticidad de la web, comunícate con nosotros al (01) 311-9898 o a través de nuestros medios digitales.</span></p>
+    <div class="line"><span>Banco de Crédito del Perú S.A - RUC: 20100047218</span><span>Todos los derechos reservados</span><span>© 2026 VIABCP.com</span></div>
+  </footer>
+</main>
+
+<script>
+(function () {
+  // cuenta regresiva: al llegar a 0 la ventana "se cierra" y vuelve al inicio
+  var seg = document.getElementById('seg'), box = document.getElementById('timer');
+  var left = 180;
+  var tick = setInterval(function () {
+    left--;
+    seg.textContent = left;
+    if (left <= 30) box.classList.add('warn');
+    if (left <= 0) { clearInterval(tick); window.location.href = 'index.html'; }
+  }, 1000);
+
+  // lista desplegable de tarjetas frecuentes
+  var sel = document.getElementById('sel'), btn = document.getElementById('selBtn');
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = sel.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  document.querySelectorAll('#selList button[data-name]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.getElementById('selName').textContent = b.dataset.name;
+      document.getElementById('selDoc').textContent = b.dataset.doc;
+      sel.classList.remove('open'); btn.setAttribute('aria-expanded', false);
+    });
+  });
+  document.addEventListener('click', function () { sel.classList.remove('open'); btn.setAttribute('aria-expanded', false); });
+})();
+</script>
+</body>
+</html>

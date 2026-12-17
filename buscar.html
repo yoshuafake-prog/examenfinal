@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="imagen/BCP.ico">
+<title>Búsqueda | BCP</title>
+<link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="buscar.css">
+</head>
+<body class="bq-body">
+
+<header class="bq-hero">
+  <div class="bq-top"><a href="index.html" class="bq-logo" aria-label="BCP, ir al inicio"><svg viewBox="0 0 92 28" role="img" aria-label="BCP"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#ff6b00" stroke-width="5.2"><path d="M3.5 4 L8.6 10.2"/><path d="M8.6 10.2 L12 14 L3.8 24"/><path d="M75.5 4 L80.6 10.2"/><path d="M80.6 10.2 L84 14 L75.8 24"/></g><text x="17" y="22" textLength="55" lengthAdjust="spacingAndGlyphs" font-family="'Arial Black','Segoe UI',Arial,sans-serif" font-size="24" font-weight="900" font-style="italic" fill="#fff">BCP</text></svg></a></div>
+</header>
+
+<main class="bq-wrap">
+  <section class="bq-left">
+    <h1 class="bq-title">¿En qué te ayudo?</h1>
+
+    <form class="bq-search" id="bqForm" role="search" autocomplete="off">
+      <svg class="bq-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 1.500 8.300 5.700 12.500 7 8.300 8.300 7 12.500 5.700 8.300 1.500 7 5.700 5.700z" fill="#1a56db"/><circle cx="16" cy="16.500" r="7.500" fill="none" stroke="#1a56db" stroke-width="3.200"/><path d="M21.500 22 28 28.500" stroke="#1a56db" stroke-width="3.400" stroke-linecap="round"/></svg>
+      <button type="button" class="bq-arrow" id="bqArrow" aria-label="Borrar búsqueda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+      <input type="text" id="bqInput" placeholder="Escribe tu consulta sobre..." aria-label="Escribe tu consulta" maxlength="140" role="combobox" aria-expanded="false" aria-controls="bqSug" aria-autocomplete="list">
+      <button type="submit" class="bq-send">Buscar</button>
+      <div class="bq-sug" id="bqSug" role="listbox"></div>
+    </form>
+
+    <!-- Vista inicial: recomendaciones -->
+    <div class="bq-view on" id="bqHome">
+      <h2 class="bq-h2">También te recomiendo</h2>
+      <div class="bq-grid">
+        <button type="button" class="bq-card feat" data-go="productos-preaprobados.html"><img src="imagen/buscar-preaprobados.png" alt=""><span>Explorar mis productos preaprobados</span></button>
+        <button type="button" class="bq-card" data-q="¿Cómo abrir una cuenta en BCP?"><svg viewBox="0 0 28 28" fill="#ff8a1f"><path d="M23 11.5c-.5-1.200-1.400-2.200-2.600-2.900l.5-2.600c0-.3-.3-.5-.6-.4l-3 1.100c-.8-.2-1.600-.3-2.500-.3-4.500 0-8 2.600-8 6.100 0 .8.200 1.500.5 2.200-.8.500-1.300 1.200-1.300 2.100v.3c0 .5.400.9.900.9h1.400c.6 1.100 1.600 2 2.800 2.500v1.500c0 .5.400.9.900.9h1.800c.5 0 .9-.4.900-.9v-.8c.7.100 1.500.1 2.200 0v.8c0 .5.400.9.900.9h1.800c.5 0 .9-.4.900-.9v-1.700c1.300-.9 2.200-2.200 2.400-3.700H26c.5 0 .8-.4.800-.8v-2.400c0-.4-.3-.8-.8-.8h-.9c-.3-.7-.9-1.300-1.600-1.800z"/><circle cx="19.500" cy="12.300" r="1" fill="#fff"/><rect x="13" y="8.400" width="4.500" height="1.300" rx=".6" fill="#fff"/></svg><span>¿Cómo abrir una cuenta en BCP?</span></button>
+        <button type="button" class="bq-card" data-q="¿Cómo solicitar un préstamo personal?"><svg viewBox="0 0 28 28"><rect x="3" y="7" width="22" height="14" rx="2.500" fill="#12a39a"/><circle cx="14" cy="14" r="3.600" fill="#fff"/><circle cx="14" cy="14" r="1.700" fill="#12a39a"/><circle cx="6.500" cy="14" r="1.200" fill="#fff"/><circle cx="21.500" cy="14" r="1.200" fill="#fff"/></svg><span>¿Cómo solicitar un préstamo personal?</span></button>
+        <button type="button" class="bq-card" data-q="¿Cuál es la mejor tarjeta para mi?"><svg viewBox="0 0 28 28"><rect x="3" y="6" width="22" height="16" rx="3" fill="#6a3fd6"/><rect x="3" y="10" width="22" height="3.500" fill="#fff"/><rect x="6" y="17" width="7" height="2" rx="1" fill="#fff"/></svg><span>¿Cuál es la mejor tarjeta para mi?</span></button>
+        <button type="button" class="bq-card" data-q="¿Novedades del app Banca Móvil BCP?"><svg viewBox="0 0 28 28" fill="none" stroke="#0a4aa6" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4h2.500A2.500 2.500 0 0 1 22 6.500v15a2.500 2.500 0 0 1-2.500 2.500h-7A2.500 2.500 0 0 1 10 21.500V19"/><path d="M3 9h8M8 5.500 11.500 9 8 12.500"/><circle cx="16" cy="21" r=".9" fill="#0a4aa6"/></svg><span>¿Novedades del app Banca Móvil BCP?</span></button>
+      </div>
+
+      <div class="bq-expand" id="bqExpand"><div><div class="bq-sections"><h3 class="bq-sec-title">Préstamos</h3><div class="bq-grid"><button type="button" class="bq-card" data-q="¿Qué necesito para solicitar un préstamo?"><svg viewBox="0 0 28 28"><path d="M4 8.500A2.500 2.500 0 0 1 6.500 6H21v3H6.500A2.500 2.500 0 0 1 4 8.500z" fill="#12a39a"/><path d="M4 9v10.500A2.500 2.500 0 0 0 6.500 22h15a2 2 0 0 0 2-2V11a2 2 0 0 0-2-2z" fill="#12a39a"/><rect x="17" y="13.500" width="7.500" height="4" rx="2" fill="#fff"/><circle cx="19.500" cy="15.500" r="1" fill="#12a39a"/></svg><span>¿Qué necesito para solicitar un préstamo?</span></button><button type="button" class="bq-card" data-q="¿Cómo adelanto los pagos de mi préstamo?"><svg viewBox="0 0 28 28"><path d="M9.500 12V9.500a4.500 4.500 0 0 1 9 0V12" fill="none" stroke="#12a39a" stroke-width="2.600"/><rect x="6" y="12" width="16" height="12" rx="2.500" fill="#12a39a"/><circle cx="14" cy="17" r="1.700" fill="#fff"/><rect x="13.200" y="17.500" width="1.600" height="3.200" rx=".8" fill="#fff"/></svg><span>¿Cómo adelanto los pagos de mi préstamo?</span></button><button type="button" class="bq-card" data-q="¿Cuál es la diferencia entre la tea y la tcea?"><svg viewBox="0 0 28 28"><rect x="8" y="3" width="12" height="22" rx="2.500" fill="#12a39a"/><rect x="9.800" y="5.500" width="8.400" height="13" fill="#fff"/><circle cx="14" cy="21.500" r="1.100" fill="#fff"/></svg><span>¿Cuál es la diferencia entre la tea y la tcea?</span></button></div><h3 class="bq-sec-title">Cuentas de ahorro</h3><div class="bq-grid"><button type="button" class="bq-card" data-q="Conocer los beneficios de la Cuenta Premio"><svg viewBox="0 0 28 28"><circle cx="14" cy="11" r="7" fill="none" stroke="#ff7a00" stroke-width="2.600"/><circle cx="14" cy="11" r="3" fill="#ff7a00"/><path d="M10 17.500V25l4-2.500 4 2.500v-7.500" fill="#ff7a00"/></svg><span>Conocer los beneficios de la Cuenta Premio</span></button><button type="button" class="bq-card" data-q="¿Qué premios puedo ganar con mis ahorros?"><svg viewBox="0 0 28 28"><path d="M8 4h12v6.500a6 6 0 0 1-12 0z" fill="#ff7a00"/><path d="M8 6H4.500c0 3.500 1.500 5.500 4 6M20 6h3.500c0 3.500-1.500 5.500-4 6" fill="none" stroke="#ff7a00" stroke-width="2"/><rect x="12.500" y="16" width="3" height="4" fill="#ff7a00"/><rect x="9" y="20" width="10" height="3" rx="1" fill="#ff7a00"/></svg><span>¿Qué premios puedo ganar con mis ahorros?</span></button><button type="button" class="bq-card" data-q="¿Qué campañas y promociones tengo con mi cuenta?"><svg viewBox="0 0 28 28"><path d="M8 4h12v6.500a6 6 0 0 1-12 0z" fill="#ff7a00"/><path d="M8 6H4.500c0 3.500 1.500 5.500 4 6M20 6h3.500c0 3.500-1.500 5.500-4 6" fill="none" stroke="#ff7a00" stroke-width="2"/><rect x="12.500" y="16" width="3" height="4" fill="#ff7a00"/><rect x="9" y="20" width="10" height="3" rx="1" fill="#ff7a00"/></svg><span>¿Qué campañas y promociones tengo con mi cuenta?</span></button></div><h3 class="bq-sec-title">Tarjetas de crédito</h3><div class="bq-grid"><button type="button" class="bq-card" data-q="¿Cuántos tipos de tarjeta de crédito hay?"><svg viewBox="0 0 28 28"><rect x="3" y="6" width="19" height="14" rx="2.500" fill="none" stroke="#6a3fd6" stroke-width="2.200"/><path d="M3 10.500h19" stroke="#6a3fd6" stroke-width="2.200"/><rect x="6" y="14.500" width="6" height="2" rx="1" fill="#6a3fd6"/><circle cx="21" cy="19.500" r="5" fill="#6a3fd6" stroke="#fff" stroke-width="1.500"/><path d="M21 17v5M18.500 19.500h5" stroke="#fff" stroke-width="1.600" stroke-linecap="round"/></svg><span>¿Cuántos tipos de tarjeta de crédito hay?</span></button><button type="button" class="bq-card" data-q="¿Cómo elegir mi tarjeta de crédito ideal?"><svg viewBox="0 0 28 28"><rect x="4" y="4" width="17" height="10" rx="2" fill="#6a3fd6"/><rect x="7" y="9" width="17" height="11" rx="2" fill="#6a3fd6" stroke="#fff" stroke-width="1.500"/><rect x="3" y="14" width="17" height="10" rx="2" fill="#6a3fd6" stroke="#fff" stroke-width="1.500"/><rect x="6" y="19" width="5" height="1.800" rx=".9" fill="#fff"/></svg><span>¿Cómo elegir mi tarjeta de crédito ideal?</span></button><button type="button" class="bq-card" data-q="¿Cómo sacar una segunda tarjeta de crédito?"><svg viewBox="0 0 28 28"><rect x="4" y="4" width="17" height="10" rx="2" fill="#6a3fd6"/><rect x="7" y="9" width="17" height="11" rx="2" fill="#6a3fd6" stroke="#fff" stroke-width="1.500"/><rect x="3" y="14" width="17" height="10" rx="2" fill="#6a3fd6" stroke="#fff" stroke-width="1.500"/><rect x="6" y="19" width="5" height="1.800" rx=".9" fill="#fff"/></svg><span>¿Cómo sacar una segunda tarjeta de crédito?</span></button></div><h3 class="bq-sec-title">Seguros</h3><div class="bq-grid"><button type="button" class="bq-card" data-q="¿Cómo elegir el seguro vehicular para mi?"><svg viewBox="0 0 28 28"><path d="M7 5h14l3 8v10a1.500 1.500 0 0 1-1.500 1.500H21V22H7v2.500H5.500A1.500 1.500 0 0 1 4 23V13z" fill="#0a4aa6"/><path d="M8.500 7.500h11l2 5.500h-15z" fill="#fff"/><circle cx="8" cy="17.500" r="1.700" fill="#fff"/><circle cx="20" cy="17.500" r="1.700" fill="#fff"/></svg><span>¿Cómo elegir el seguro vehicular para mi?</span></button><button type="button" class="bq-card" data-q="¿Qué es el Seguro Vida Devolución?"><svg viewBox="0 0 28 28"><circle cx="14" cy="8.500" r="5" fill="#0a4aa6"/><path d="M4.500 25c0-5.500 4-9 9.500-9s9.500 3.500 9.500 9z" fill="#0a4aa6"/></svg><span>¿Qué es el Seguro Vida Devolución?</span></button><button type="button" class="bq-card" data-q="¿Qué es el Seguro Vida Devolución Total?"><svg viewBox="0 0 28 28"><circle cx="14" cy="8.500" r="5" fill="#0a4aa6"/><path d="M4.500 25c0-5.500 4-9 9.500-9s9.500 3.500 9.500 9z" fill="#0a4aa6"/></svg><span>¿Qué es el Seguro Vida Devolución Total?</span></button></div></div></div></div>
+
+      <div class="bq-more-wrap">
+        <button type="button" class="bq-more" id="bqMore" aria-expanded="false" aria-controls="bqExpand"><span>Ver más</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Vista de respuesta -->
+    <div class="bq-view" id="bqAnswerView">
+      <button type="button" class="bq-back" id="bqBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"/></svg>Volver al menú</button>
+      <div id="bqThread"></div>
+    </div>
+  </section>
+
+  <aside class="bq-panel" id="bqPanel" aria-label="Historial de búsqueda">
+    <div class="bq-panel-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 12a8.500 8.500 0 1 0 2.600-6.100L3.500 8.500"/><path d="M3.500 3.500v5h5"/><path d="M12 7.500V12l3 2"/></svg><span>Historial de búsqueda</span></div>
+    <p class="bq-count" id="bqCount"></p>
+    <button type="button" class="bq-all" id="bqAll">Ver todo el historial</button>
+    <div class="bq-tabs" id="bqTabs">
+      <button type="button" class="bq-tab sel" data-cat="Todos">Todos</button>
+      <button type="button" class="bq-tab" data-cat="Cuentas">Cuentas</button>
+      <button type="button" class="bq-tab" data-cat="Préstamos">Préstamos</button>
+      <button type="button" class="bq-tab" data-cat="Seguros">Seguros</button>
+      <button type="button" class="bq-tab" data-cat="Tarjetas">Tarjetas</button>
+      <button type="button" class="bq-tab" data-cat="Banca Móvil">Banca Móvil</button>
+      <button type="button" class="bq-tab" data-cat="Otros">Otros</button>
+    </div>
+    <ul class="bq-hist" id="bqHist"></ul>
+    <div class="bq-empty" id="bqEmpty">
+      <svg viewBox="0 0 120 100" aria-hidden="true"><circle cx="50" cy="42" r="30" fill="#cfe0fb" stroke="#4d86f0" stroke-width="7"/><path d="M33 30a22 22 0 0 1 20-10" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M73 65 100 88" stroke="#4d86f0" stroke-width="12" stroke-linecap="round"/></svg>
+      <h3>Aún no tienes búsquedas</h3>
+      <p>Una vez que comiences a hacer consultas, encontrarás todas tus búsquedas organizadas aquí.</p>
+      <button type="button" class="bq-first" id="bqFirst">Hacer mi primera consulta</button>
+    </div>
+  </aside>
+</main>
+
+<div class="bq-up"><button type="button" id="bqUp" aria-label="Volver arriba" data-tip="Volver a arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 15 12 9 18 15"/></svg></button></div>
+
+<footer class="ft" id="pie">
+  <div class="ft-main">
+      <div class="ft-col"><h4>SOBRE EL BCP</h4><ul><li><a href="quienes-somos.html">Nuestra historia y principios</a></li><li><a href="relacion-con-inversionistas.html">Información para inversionistas BCP</a></li><li><a href="sostenibilidad.html">Responsabilidad Social BCP</a></li><li><a href="centro-de-innovacion.html">Centro de Innovación</a></li><li><a href="trabaja-con-nosotros.html">Trabaja con nosotros</a><a class="ft-pill" href="trabaja-con-nosotros.html">¡Postula hoy!</a></li></ul></div>
+      <div class="ft-col"><h4>AYUDA</h4><ul><li><a href="cancela-tu-producto.html">Cancela tu producto</a></li><li><a href="cancela-tu-tarjeta-de-credito.html">Cancela tu tarjeta de crédito</a></li><li><a href="cancela-tu-seguro.html">Cancela tu seguro</a></li><li><a href="solicitud-de-ajustes-razonables.html">Solicitud de Ajustes Razonables</a></li></ul></div>
+      <div class="ft-col"><h4>LEGALES</h4><ul><li><a href="tarifario-y-transparencia.html">Tasas y tarifas</a></li><li><a href="transparencia-de-informacion.html">Transparencia de información</a></li><li><a href="declaracion-del-beneficiario-final.html">Declaración<br>del Beneficiario final</a></li><li><a href="proteccion-de-datos-personales.html">¿Cómo protegemos tus datos?</a></li><li><a href="accesibilidad.html">Accesibilidad</a></li></ul></div>
+      <div class="ft-col"><h4>NOVEDADES</h4><ul><li><a href="ganadores-de-sorteos.html">Ganadores de sorteos y promociones 2026</a></li></ul></div>
+    <div class="ft-contact">
+      <h5>Contáctanos</h5>
+      <a href="whatsapp.html" class="ft-wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 20.500l1.300-4.200A8.500 8.500 0 1 1 8 19.300z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l1.300-1.500-2-1-1 .7c-1-.4-2-1.400-2.400-2.400l.7-1-1-2z"/></svg>Chatea por Whatsapp</a>
+      <a href="ubicanos.html" class="ft-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.400"/></svg>Ubica una Agencia</a>
+    </div>
+    <div class="ft-follow">
+      <h5>Síguenos</h5>
+      <div class="ft-soc"><a href="redes-sociales.html#facebook" aria-label="Facebook"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M18 25v-9h3l.5-3.5H18V10c0-1 .5-1.8 2-1.8h1.6V5.3C21 5.2 20 5 19 5c-2.6 0-4.4 1.6-4.4 4.4v3.1H11.500V16h3.100v9"/></svg></a><a href="redes-sociales.html#youtube" aria-label="YouTube"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M11.500 9.500v9l7.500-4.500z" fill="currentColor"/></svg></a><a href="redes-sociales.html#linkedin" aria-label="LinkedIn"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M9 12v7M9 8.600v.2M13 19v-7M13 15c0-2 1.200-3 3-3s2.500 1.200 2.500 3v4"/></svg></a><a href="redes-sociales.html#instagram" aria-label="Instagram"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="6"/><circle cx="14" cy="14" r="5"/><circle cx="19.800" cy="8.200" r=".8" fill="currentColor"/></svg></a></div>
+    </div>
+    <div class="ft-app">
+      <h3>Descarga el App Banca Móvil BCP</h3>
+      <p>Escanea el QR con tu celular y conoce más</p>
+      <a href="descarga-la-app.html" class="ft-qr"><img src="imagen/footer-qr.png" alt="Código QR para descargar la App Banca Móvil BCP"></a>
+      <a href="banca-movil.html" class="ft-phone"><img src="imagen/footer-telefono.png" alt="App Banca Móvil BCP"></a>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <p class="ft-copy"><span class="ln">© 2026 BCP | Todos los derechos reservados. Sede Central, Centenario 156, La Molina</span><span class="ln">15026,&nbsp; Lima, Perú. BANCO DE CREDITO DEL PERU S.A - RUC 20100047218</span></p>
+    <div class="ft-seals">
+      <a href="sistema-de-denuncias.html"><img src="imagen/footer-sello-gen-etica.png" alt="Alerta GEN ÉTICA, Sistema de Denuncias" style="width:105px"></a>
+      <a href="libro-de-reclamaciones.html"><img src="imagen/footer-sello-libro.png" alt="Libro de Reclamaciones" style="width:121px"></a>
+      <a href="compromiso-hablemos-mas-simple.html"><img src="imagen/footer-sello-compromiso.png" alt="Compromiso: Hablemos más simple" style="width:76px"></a>
+      <a href="accesibilidad.html"><img src="imagen/footer-sello-accesible.png" alt="Espacio accesible, distintivo" style="width:74px"></a>
+    </div>
+  </div>
+</footer>
+
+<!-- FILA 6 - botón engranaje (abajo izquierda) -->
+<button class="fab fab-gear" id="btnCookies" type="button" aria-label="Configuración de cookies">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+</button>
+
+<!-- FILA 6 - botón mensaje naranja (abajo derecha) -->
+<button class="fab fab-chat" id="btnChat" type="button" aria-label="Abrir chat">
+  <svg class="icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M9 6h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-1"/>
+    <rect x="4" y="8" width="12" height="9" rx="2" fill="currentColor"/>
+    <path d="M7 11.5h6M7 14h4" stroke="#ff7a00" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>
+  <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+
+<!-- FILA 6 - ventana "Comunícate con nosotros" -->
+<div class="chat-popup" id="chatPopup" aria-hidden="true">
+  <h3 class="chat-title">Comunícate con nosotros:</h3>
+  <a href="whatsapp.html" class="chat-whatsapp">Chatea por WhatsApp</a>
+
+  <p class="chat-subtitle">Otras opciones:</p>
+
+  <a href="prestamo.html" class="chat-option">
+    <span class="chat-option-text">
+      <span class="chat-option-title">¿Califico para un Préstamo?</span>
+      <span class="chat-option-sub">Descúbrelo en simples pasos</span>
+    </span>
+    <svg class="chat-option-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg>
+  </a>
+
+  <a href="abrir-cuenta.html" class="chat-option">
+    <span class="chat-option-text">
+      <span class="chat-option-title">Quiero abrir una cuenta</span>
+      <span class="chat-option-sub">Al instante 100% online</span>
+    </span>
+    <svg class="chat-option-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg>
+  </a>
+
+  <a href="centro-de-ayuda.html" class="chat-option">
+    <span class="chat-option-text">
+      <span class="chat-option-title">Centro de Ayuda</span>
+      <span class="chat-option-sub">Preguntas frecuentes y dudas</span>
+    </span>
+    <svg class="chat-option-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg>
+  </a>
+</div>
+
+<!-- FILA 6 - página auxiliar "Política de Cookies" (baja desde arriba) -->
+<div class="cookies-page" id="cookiesPage" aria-hidden="true">
+  <button class="cookies-close" id="cookiesClose" type="button">
+    Cerrar
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+
+  <div class="cookies-inner">
+    <h1 class="cookies-title">Política de Cookies</h1>
+
+    <p class="cookies-text">
+      Esta web usa cookies necesarias para su funcionamiento. Consulta nuestra <a href="politica-privacidad-cookies.html">Política de Privacidad de Cookies</a> para más información. También puedes aceptar opcionalmente cookies de personalización, marketing y analítica; su gestión se realiza en “Configuración”. Si las aceptas, tu información se tratará según la cláusula de <a href="consentimiento-cookies-no-necesarias.html">Consentimiento para Cookies No Necesarias</a>.
+    </p>
+    <p class="cookies-text">
+      Si autorizas, cuando visites este sitio web almacenaremos o recuperaremos información en el navegador a través de cookies no necesarias. La información que captemos permitirá que el sitio funcione como esperas que lo haga y se adecue de mejor manera a tus preferencias. No autorizar algunos tipos de cookies puede afectar tu experiencia en el sitio, así como los servicios que te podemos ofrecer. Debajo encontrarás el detalle:
+    </p>
+
+    <div class="cookies-section first">
+      <div class="cookies-row">
+        <h2>Cookies de Personalización</h2>
+        <label class="switch">
+          <input type="checkbox" aria-label="Cookies de Personalización">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="cookies-text">Al hacer clic en "Ver detalle", accederás a la cláusula de Consentimiento para Cookies No Necesarias, donde encontrarás el nombre de cada cookie, qué hace y cuánto tiempo se mantiene.</p>
+      <a href="consentimiento-cookies-no-necesarias.html" class="cookies-more">Ver detalle <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="cookies-section">
+      <div class="cookies-row">
+        <h2>Cookies de Marketing y Analítica</h2>
+        <label class="switch">
+          <input type="checkbox" aria-label="Cookies de Marketing y Analítica">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="cookies-text">Al hacer clic en "Ver detalle", accederás a la cláusula de Consentimiento para Cookies No Necesarias, donde encontrarás el nombre de cada cookie, qué hace y cuánto tiempo se mantiene.</p>
+      <a href="consentimiento-cookies-no-necesarias.html" class="cookies-more">Ver detalle <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="cookies-section">
+      <div class="cookies-row">
+        <h2>Cookies Necesarias</h2>
+        <label class="switch">
+          <input type="checkbox" checked disabled aria-label="Cookies Necesarias">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="cookies-text">Necesitamos de ellas para que el sitio se ejecute con normalidad. No las podrás deshabilitar. Si no estas de acuerdo con ellas, deberás dejar de navegar en nuestro sitio.</p>
+
+      <div class="cookies-table">
+        <div class="th">Nombre</div>
+        <div class="th">¿Qué hace?</div>
+        <div class="th">¿Para qué las necesitamos?</div>
+
+        <div class="td">Cookies Propias</div>
+        <div class="td">Garantizan un correcto despliegue de todos los componentes del sitio</div>
+        <div class="td">Para que todo funcione como tu lo esperas.</div>
+      </div>
+    </div>
+
+    <div class="cookies-save-wrap">
+      <button class="cookies-save" id="cookiesSave" type="button">Guardar preferencias</button>
+    </div>
+  </div>
+</div>
+<!-- ================= FIN FILA 6 ================= -->
+
+<script>
+/* ===== Base de conocimiento (respuestas de demostración) ===== */
+var KB = [
+ {q:'¿Qué hago si no recibí el código para pedir mi préstamo?', c:'Préstamos', k:'codigo sms no recibi prestamo pedir validar celular',
+   a:'Verifica que tu número de celular esté bien escrito y que tengas señal. Puedes pedir un nuevo código tras unos segundos o intentarlo desde la App Banca Móvil BCP.',
+   l:[['Solicitar préstamo','prestamo.html',1],['Centro de Ayuda','centro-de-ayuda.html']]},
+ {q:'¿Por qué debería tener una tarjeta de crédito?', c:'Tarjetas', k:'por que tener tarjeta credito ventajas beneficios historial',
+   a:'Una tarjeta de crédito te permite pagar en cuotas, acumular beneficios y construir tu historial crediticio, siempre que la uses con responsabilidad.',
+   l:[['Pedir tarjeta','tarjeta-credito.html',1],['Comparador de tarjetas','comparador-de-tarjetas.html']]},
+ {q:'¿Cómo pago mis servicios desde la App?', c:'Banca Móvil', k:'pagar servicios luz agua app celular recibos',
+   a:'Entra a Pagar servicios en la App Banca Móvil BCP, busca la empresa, ingresa tu código y confirma el pago.',
+   l:[['Pago de servicios','pago-de-servicios.html',1],['La App','banca-movil.html']]},
+ {q:'¿Cómo abrir una cuenta en BCP?', c:'Cuentas', k:'abrir cuenta ahorros dni online digital sueldo',
+   a:'Puedes abrir tu cuenta 100 % online en pocos minutos: solo necesitas tu DNI vigente y un celular. Elige entre Cuenta Digital, Sueldo, Premio o Ilimitada, completa tus datos y valida tu identidad.',
+   l:[['Abrir mi cuenta','abrir-cuenta.html',1],['Ver todas las cuentas','ver-todas-las-cuentas.html']]},
+ {q:'¿Cómo solicitar un préstamo personal?', c:'Préstamos', k:'solicitar prestamo personal dinero efectivo simular cuota',
+   a:'Simula tu cuota desde la web o la App Banca Móvil BCP, elige el monto y el plazo, y envía tu solicitud. Si tienes una oferta preaprobada, el desembolso puede ser inmediato.',
+   l:[['Solicitar préstamo','prestamo.html',1],['Ver todos los préstamos','ver-todos-los-prestamos.html']]},
+ {q:'¿Cuál es la mejor tarjeta para mi?', c:'Tarjetas', k:'mejor tarjeta comparar elegir credito',
+   a:'Depende de cómo uses tu dinero: si buscas cuotas sin intereses, millas o beneficios en consumos, hay una tarjeta para cada perfil. Compara y pide la tuya en segundos.',
+   l:[['Comparar tarjetas','comparador-de-tarjetas.html',1],['Pedir tarjeta','tarjeta-credito.html']]},
+ {q:'¿Novedades del app Banca Móvil BCP?', c:'Banca Móvil', k:'app banca movil novedades descargar celular',
+   a:'Con el App Banca Móvil BCP puedes consultar saldos, pagar servicios, transferir, usar Yape y contratar productos desde tu celular. Descárgala y activa las novedades.',
+   l:[['Conocer la App','banca-movil.html',1],['Descargar','descarga-la-app.html']]},
+ {q:'¿Qué necesito para solicitar un préstamo?', c:'Préstamos', k:'requisitos necesito prestamo dni ingresos',
+   a:'Necesitas ser mayor de edad, tener tu DNI vigente y acreditar ingresos. La evaluación es en línea y toma pocos minutos.',
+   l:[['Solicitar préstamo','prestamo.html',1],['Préstamo preaprobado','prestamo-preaprobado.html']]},
+ {q:'¿Cómo adelanto los pagos de mi préstamo?', c:'Préstamos', k:'adelantar pagos prestamo cuotas amortizar',
+   a:'Puedes adelantar cuotas o pagar de forma anticipada desde la Banca por Internet, la App o en agencia, sin penalidades según tu contrato.',
+   l:[['Banca por Internet','banca-internet.html',1],['Facilidades de pago','facilidades-de-pago.html']]},
+ {q:'¿Cuál es la diferencia entre la tea y la tcea?', c:'Préstamos', k:'tea tcea tasa efectiva anual costo',
+   a:'La TEA es la tasa efectiva anual del crédito; la TCEA incluye además comisiones y gastos, por eso refleja el costo total real de lo que pagas.',
+   l:[['Tasas y tarifas','tarifario-y-transparencia.html',1]]},
+ {q:'Conocer los beneficios de la Cuenta Premio', c:'Cuentas', k:'cuenta premio beneficios sorteos ahorrar',
+   a:'La Cuenta Premio te permite ahorrar y participar en sorteos anuales y mensuales. Mantiene tu dinero seguro y disponible en todos los canales.',
+   l:[['Ver Cuenta Premio','cuenta-premio.html',1],['Sorteos y promociones','sorteos-y-promociones.html']]},
+ {q:'¿Qué premios puedo ganar con mis ahorros?', c:'Cuentas', k:'premios ganar ahorros sorteo s/20 mil',
+   a:'Participas en sorteos de S/ 5 mil, S/ 10 mil y hasta S/ 20 mil por mantener tus ahorros en BCP.',
+   l:[['Ver el sorteo','sorteo.html',1],['Ahorros te premian','ahorros-te-premian.html']]},
+ {q:'¿Qué campañas y promociones tengo con mi cuenta?', c:'Cuentas', k:'campanas promociones cuenta beneficios descuentos',
+   a:'Según tu cuenta y tus consumos tendrás campañas de sorteos, descuentos en restaurantes, cines, viajes y más.',
+   l:[['Ver promociones','promociones.html',1],['Mi Espacio BCP','mi-espacio-bcp.html']]},
+ {q:'¿Cuántos tipos de tarjeta de crédito hay?', c:'Tarjetas', k:'tipos tarjeta credito visa mastercard qore io',
+   a:'BCP ofrece tarjetas Visa y Mastercard en distintas categorías, además de las tarjetas Qore e IO, cada una con beneficios y tasas diferentes.',
+   l:[['Tarjetas de crédito','tarjeta-credito.html',1],['Tarjeta Qore','tarjeta-qore.html']]},
+ {q:'¿Cómo elegir mi tarjeta de crédito ideal?', c:'Tarjetas', k:'elegir tarjeta ideal credito comparar',
+   a:'Compara línea de crédito, tasa, membresía y beneficios. Piensa en qué consumes más (supermercado, viajes, combustible) y elige la que más te devuelve.',
+   l:[['Comparador de tarjetas','comparador-de-tarjetas.html',1]]},
+ {q:'¿Cómo sacar una segunda tarjeta de crédito?', c:'Tarjetas', k:'segunda tarjeta credito adicional nueva',
+   a:'Si ya eres cliente, puedes pedir otra tarjeta desde la web o la App y ver al instante si tienes una oferta preaprobada.',
+   l:[['Pedir tarjeta','tarjeta-credito.html',1],['Tarjeta preaprobada','tarjeta-preaprobada.html']]},
+ {q:'¿Cómo elegir el seguro vehicular para mi?', c:'Seguros', k:'seguro vehicular auto carro soat elegir',
+   a:'Revisa las coberturas (choque, robo, daños a terceros), el deducible y el taller afiliado. Cotiza en línea y compara.',
+   l:[['Seguro vehicular','seguro-vehicular.html',1],['SOAT virtual','soat-virtual.html']]},
+ {q:'¿Qué es el Seguro Vida Devolución?', c:'Seguros', k:'seguro vida devolucion',
+   a:'Es un seguro de vida que, si no lo usas, te devuelve parte de lo que pagaste al finalizar el plazo contratado.',
+   l:[['Vida Devolución','vida-devolucion.html',1],['Ver todos los seguros','ver-todos-los-seguros.html']]},
+ {q:'¿Qué es el Seguro Vida Devolución Total?', c:'Seguros', k:'seguro vida devolucion total',
+   a:'Es la versión que te devuelve el total de las primas pagadas al terminar el plazo, mientras te mantienes protegido todo ese tiempo.',
+   l:[['Vida Devolución','vida-devolucion.html',1],['Universo Seguros','universo-seguros.html']]}
+];
+var SITE = [
+ ['Banca por Internet','Consulta saldos, paga y transfiere.','banca-internet.html','banca internet clave saldo transferir ingresar','Otros'],
+ ['Tipo de cambio','Cambia dólares con un súper tipo de cambio.','tipo-de-cambio.html','tipo cambio dolares dolar','Otros'],
+ ['Yape','Envía y recibe dinero al instante.','yape.html','yape celular enviar dinero','Banca Móvil'],
+ ['PyMES','Soluciones para tu negocio.','pymes.html','pyme negocio empresa capital','Otros'],
+ ['Empresas','Gestiona tu empresa con Telecrédito.','empresas.html','empresas telecredito pagos','Otros'],
+ ['Centro de Ayuda','Preguntas frecuentes y dudas.','centro-de-ayuda.html','ayuda soporte ayudar reclamo','Otros'],
+ ['Sorteo: Tus ahorros te premian','Participa y gana hasta S/ 20 mil.','sorteo.html','sorteo premios ganar','Cuentas'],
+ ['Ubica una agencia','Encuentra la agencia o el cajero más cercano.','ubicanos.html','agencia cajero ubicar oficina','Otros']
+];
+
+function norm(s){ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+function esc(s){ return s.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+var $ = function(id){ return document.getElementById(id); };
+
+/* ===== Elementos ===== */
+var form=$('bqForm'), input=$('bqInput'), home=$('bqHome'), ansView=$('bqAnswerView'), thread=$('bqThread');
+var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+var ICONS = {
+ 'Cuentas':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 7.500A2.500 2.500 0 0 1 6.500 5H18v3"/><rect x="4" y="8" width="16" height="11" rx="2.500"/><circle cx="16" cy="13.500" r="1.200" fill="currentColor"/></svg>',
+ 'Préstamos':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.500"/></svg>',
+ 'Tarjetas':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3 10h18"/></svg>',
+ 'Seguros':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+ 'Banca Móvil':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>',
+ 'Otros':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.1"/></svg>'
+};
+
+/* ===== Mostrar botón Buscar al escribir ===== */
+var sug=$('bqSug'), sugIdx=-1, sugItems=[];
+function hi(text,term){
+  var n=norm(text), t=norm(term), k=n.indexOf(t);
+  if(k<0||!t) return esc(text);
+  return esc(text.slice(0,k))+'<b>'+esc(text.slice(k,k+t.length))+'</b>'+esc(text.slice(k+t.length));
+}
+function closeSug(){ sug.classList.remove('on'); input.setAttribute('aria-expanded','false'); sugIdx=-1; }
+function showSug(){
+  var term=input.value.trim();
+  if(!term){ closeSug(); return; }
+  var t=norm(term), words=t.split(/\s+/);
+  sugItems=KB.filter(function(x){ var n=norm(x.q); return n.indexOf(t)>-1 || words.every(function(w){ return n.indexOf(w)>-1 || norm(x.k).indexOf(w)>-1; }); }).slice(0,5);
+  var html='<p class="bq-sug-t">Resultados para “'+esc(term)+'”</p>';
+  if(sugItems.length){
+    html+=sugItems.map(function(x,i){ return '<button type="button" class="bq-sug-i" role="option" data-i="'+i+'"><span>'+hi(x.q,term)+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></button>'; }).join('');
+  } else {
+    html+='<p class="bq-sug-none">No hay sugerencias. Presiona <b>Buscar</b> para consultar igual.</p>';
+  }
+  sug.innerHTML=html; sugIdx=-1;
+  sug.classList.add('on'); input.setAttribute('aria-expanded','true');
+}
+input.addEventListener('input', function(){ form.classList.toggle('has-text', !!input.value.trim()); showSug(); });
+input.addEventListener('focus', function(){ if(input.value.trim()) showSug(); });
+input.addEventListener('keydown', function(e){
+  var els=sug.querySelectorAll('.bq-sug-i');
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    if(!els.length) return; e.preventDefault();
+    sugIdx = e.key==='ArrowDown' ? (sugIdx+1)%els.length : (sugIdx-1+els.length)%els.length;
+    Array.prototype.forEach.call(els,function(el,i){ el.classList.toggle('act',i===sugIdx); });
+  } else if(e.key==='Enter' && sugIdx>-1){ e.preventDefault(); ask(sugItems[sugIdx].q); }
+  else if(e.key==='Escape'){ closeSug(); }
+});
+sug.addEventListener('mousedown', function(e){ e.preventDefault(); });
+sug.addEventListener('click', function(e){ var b=e.target.closest('.bq-sug-i'); if(b) ask(sugItems[+b.dataset.i].q); });
+$('bqArrow').addEventListener('click', function(){ input.value=''; form.classList.remove('has-text'); closeSug(); input.focus(); });
+document.addEventListener('click', function(e){ if(!form.contains(e.target)) closeSug(); });
+
+/* ===== Ver más / Ver menos + secciones desplegables ===== */
+var more=$('bqMore'), expand=$('bqExpand');
+more.addEventListener('click', function(){
+  var open = !expand.classList.contains('open');
+  expand.classList.toggle('open', open);
+  more.setAttribute('aria-expanded', open);
+  more.firstElementChild.textContent = open ? 'Ver menos' : 'Ver más';
+});
+Array.prototype.forEach.call(document.querySelectorAll('.bq-sec-head'), function(h){
+  h.addEventListener('click', function(){
+    var s=h.parentElement, open=!s.classList.contains('open');
+    s.classList.toggle('open', open); h.setAttribute('aria-expanded', open);
+  });
+});
+
+/* ===== Historial ===== */
+var KEY='bcpBuscadorHistorial', hist=[], cat='Todos', showAll=false;
+try { hist = JSON.parse(localStorage.getItem(KEY)||'[]'); } catch(e) { hist=[]; }
+function saveHist(){ try { localStorage.setItem(KEY, JSON.stringify(hist)); } catch(e) {} }
+
+function renderHist(){
+  var panel=$('bqPanel'), list=$('bqHist'), empty=$('bqEmpty'), count=$('bqCount'), all=$('bqAll');
+  panel.classList.toggle('has-items', hist.length>0);
+  var rows = hist.filter(function(h){ return cat==='Todos' || h.c===cat; });
+  var shown = showAll ? rows : rows.slice(0,5);
+  count.textContent = hist.length ? hist.length+(hist.length===1?' consulta encontrada':' consultas encontradas') : '';
+  all.textContent = showAll ? 'Ver menos historial' : 'Ver todo el historial';
+  all.style.display = hist.length>5 ? '' : 'none';
+  list.innerHTML = shown.map(function(h,i){
+    return '<li style="animation-delay:'+(i*.05)+'s"><button type="button" data-h="'+esc(h.q)+'"><span class="ic">'+ICONS[h.c]+'</span><span><span class="tx">'+esc(h.q)+'</span><span class="cat">'+h.c+'</span></span></button></li>';
+  }).join('');
+  empty.style.display = shown.length ? 'none' : '';
+  if(hist.length && !shown.length){ empty.querySelector('h3').textContent='Sin consultas en '+cat; empty.querySelector('.bq-first').style.display='none'; }
+  else { empty.querySelector('h3').textContent='Aún no tienes búsquedas'; empty.querySelector('.bq-first').style.display=''; }
+}
+$('bqTabs').addEventListener('click', function(e){
+  var t=e.target.closest('.bq-tab'); if(!t) return;
+  cat=t.dataset.cat; showAll=false;
+  Array.prototype.forEach.call(this.children, function(b){ b.classList.toggle('sel', b===t); });
+  renderHist();
+});
+$('bqAll').addEventListener('click', function(){ showAll=!showAll; renderHist(); });
+$('bqHist').addEventListener('click', function(e){ var b=e.target.closest('button[data-h]'); if(b) ask(b.dataset.h); });
+$('bqFirst').addEventListener('click', function(){ input.focus(); window.scrollTo({top:0,behavior:'smooth'}); });
+
+/* ===== Buscar ===== */
+function findAnswer(text){
+  var t=norm(text), words=t.split(/\s+/).filter(function(w){ return w.length>2; });
+  var best=null, score=0;
+  KB.forEach(function(x){
+    var hay=norm(x.q+' '+x.k), s=0;
+    if(norm(x.q)===t) s=100;
+    words.forEach(function(w){ if(hay.indexOf(w)>-1) s++; });
+    if(s>score){ score=s; best=x; }
+  });
+  return score>0 ? best : null;
+}
+function findSite(text){
+  var words=norm(text).split(/\s+/).filter(function(w){ return w.length>2; });
+  return SITE.filter(function(s){ var hay=norm(s[0]+' '+s[1]+' '+s[3]); return words.some(function(w){ return hay.indexOf(w)>-1; }); });
+}
+function addHist(q,c){
+  hist = hist.filter(function(h){ return h.q!==q; });
+  hist.unshift({q:q,c:c}); hist=hist.slice(0,10); saveHist(); renderHist();
+}
+
+function ask(text){
+  text=(text||'').trim(); if(!text) return;
+  input.value=text; form.classList.add('has-text'); closeSug();
+  var hit=findAnswer(text), site=hit?[]:findSite(text);
+  var c = hit ? hit.c : (site[0]?site[0][4]:'Otros');
+  addHist(text, c);
+  home.classList.remove('on'); ansView.classList.add('on');
+  thread.innerHTML = '<div class="bq-bubble">'+esc(text)+'</div><div class="bq-typing" id="bqTyping"><i></i><i></i><i></i></div>';
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(function(){
+    var out='';
+    if(hit){
+      out += '<div class="bq-answer"><h3>'+esc(hit.q)+'</h3><p>'+hit.a+'</p><div class="bq-links">'+
+        hit.l.map(function(l){ return '<a href="'+l[1]+'"'+(l[2]?' class="main"':'')+'>'+l[0]+'</a>'; }).join('')+
+        '</div><p class="bq-demo">Respuesta de demostración creada para el trabajo académico.</p></div>';
+    } else if(site.length){
+      out += '<div class="bq-answer"><h3>Esto es lo que encontré</h3><p>Estas secciones del sitio pueden ayudarte con “'+esc(text)+'”:</p><div class="bq-results">'+
+        site.map(function(s){ return '<a href="'+s[2]+'"><b>'+s[0]+'</b><span>'+s[1]+'</span></a>'; }).join('')+'</div></div>';
+    } else {
+      out += '<div class="bq-answer"><h3>No encontré una respuesta exacta</h3><p>Prueba con otras palabras, por ejemplo: <b>cuenta</b>, <b>préstamo</b>, <b>tarjeta</b>, <b>seguro</b> o <b>Banca Móvil</b>. También puedes escribirnos desde el Centro de Ayuda.</p><div class="bq-links"><a href="centro-de-ayuda.html" class="main">Ir al Centro de Ayuda</a></div></div>';
+    }
+    out += feedback();
+    thread.innerHTML = thread.querySelector('.bq-bubble').outerHTML + out;
+    bindFeedback();
+  }, 1100);
+}
+
+/* ===== Valoración ===== */
+var POS=['Información precisa y completa','Fácil de entender','Útil y aplicable','Respuesta rápida'];
+var NEG=['Información incorrecta','No era lo que buscaba','Es difícil de entender','Falta ser más específico'];
+function feedback(){
+  return '<div class="bq-fb" id="bqFb"><h4>¿Resolvimos tu consulta?</h4><div class="bq-yn"><button type="button" data-v="si">Sí</button><button type="button" data-v="no">No</button></div>'+
+   '<div class="bq-fb-more" id="bqFbMore"><div><p class="bq-fb-msg" id="bqFbMsg"></p><div class="bq-tags" id="bqTags"></div><button type="button" class="bq-submit" id="bqSubmit" disabled>Enviar</button></div></div>'+
+   '<div class="bq-thanks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.500 12.500l3 3 6-6.500"/></svg>¡Gracias por tu opinión!</div></div>';
+}
+function bindFeedback(){
+  var fb=$('bqFb'), more=$('bqFbMore'), tags=$('bqTags'), sub=$('bqSubmit');
+  Array.prototype.forEach.call(fb.querySelectorAll('.bq-yn button'), function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(fb.querySelectorAll('.bq-yn button'), function(x){ x.classList.toggle('sel', x===b); });
+      var yes=b.dataset.v==='si';
+      $('bqFbMsg').textContent = yes ? '¡Excelente! ¿Qué fue lo que más te gustó?' : 'Tu opinión nos importa. ¿Qué no te gustó?';
+      tags.innerHTML = (yes?POS:NEG).map(function(t){ return '<button type="button" class="bq-tag">'+t+'</button>'; }).join('');
+      sub.disabled=true; more.classList.add('open');
+    });
+  });
+  tags.addEventListener('click', function(e){
+    var t=e.target.closest('.bq-tag'); if(!t) return;
+    t.classList.toggle('sel'); sub.disabled = !tags.querySelector('.sel');
+  });
+  sub.addEventListener('click', function(){ fb.classList.add('done'); });
+}
+
+/* ===== Eventos generales ===== */
+form.addEventListener('submit', function(e){ e.preventDefault(); ask(input.value); });
+document.addEventListener('click', function(e){
+  var q=e.target.closest('[data-q]'); if(q){ ask(q.dataset.q); return; }
+  var g=e.target.closest('[data-go]'); if(g) location.href=g.dataset.go;
+});
+$('bqBack').addEventListener('click', function(){
+  ansView.classList.remove('on'); home.classList.add('on'); input.value=''; form.classList.remove('has-text');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+$('bqUp').addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+
+renderHist();
+var pre=new URLSearchParams(location.search).get('q'); if(pre) ask(pre);
+
+/* ===== Engranaje (cookies) y chat flotante ===== */
+(function () {
+  var gearBtn=$('btnCookies'), cookiesPage=$('cookiesPage'), cookiesClose=$('cookiesClose'), cookiesSave=$('cookiesSave');
+  var chatBtn=$('btnChat'), chatPopup=$('chatPopup');
+  function openCookies(){ cookiesPage.classList.add('open'); cookiesPage.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+  function closeCookies(){ cookiesPage.classList.remove('open'); cookiesPage.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+  function openChat(){ chatPopup.classList.add('open'); chatPopup.setAttribute('aria-hidden','false'); chatBtn.classList.add('open'); chatBtn.setAttribute('aria-label','Cerrar chat'); }
+  function closeChat(){ chatPopup.classList.remove('open'); chatPopup.setAttribute('aria-hidden','true'); chatBtn.classList.remove('open'); chatBtn.setAttribute('aria-label','Abrir chat'); }
+  gearBtn.addEventListener('click', function(e){ e.stopPropagation(); closeChat(); openCookies(); });
+  cookiesClose.addEventListener('click', closeCookies);
+  cookiesSave.addEventListener('click', closeCookies);
+  chatBtn.addEventListener('click', function(e){ e.stopPropagation(); chatPopup.classList.contains('open') ? closeChat() : openChat(); });
+  chatPopup.addEventListener('click', function(e){ e.stopPropagation(); });
+  document.addEventListener('click', closeChat);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeCookies(); closeChat(); } });
+})();
+</script>
+</body>
+</html>
