@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="imagen/BCP.ico">
+<title>BCP - Solicitar un préstamo</title>
+<link rel="stylesheet" href="aux.css">
+</head>
+<body>
+<header class="ax-header">
+  <a href="index.html" class="ax-logo"><span>&gt;</span>BCP<span>&gt;</span></a>
+  <nav class="ax-head-links">
+    <a href="index.html" class="hide-sm">Personas</a>
+    <a href="pymes.html" class="hide-sm">PyMES</a>
+    <a href="empresas.html" class="hide-sm">Empresas</a>
+    <a href="banca-internet.html" class="ax-head-btn">Banca por Internet</a>
+  </nav>
+</header>
+
+<main class="ax-main">
+  <h1 class="ax-title">Simula tu préstamo</h1>
+  <p class="ax-lead">Elige cuánto necesitas y en cuántos meses quieres pagarlo. Mira tu cuota al instante y descubre si calificas.</p>
+  <div class="ax-grid">
+    <section class="ax-card">
+      <h2>¿Cuánto necesitas?</h2>
+      <div class="ax-field">
+        <label for="monto">Monto: <span id="montoTxt" style="color:#0033a0">S/ 10,000</span></label>
+        <input type="range" id="monto" min="1000" max="50000" step="500" value="10000" style="width:100%;accent-color:#ff6b00">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#8a97b5"><span>S/ 1,000</span><span>S/ 50,000</span></div>
+      </div>
+      <div class="ax-field">
+        <label for="plazo">Plazo: <span id="plazoTxt" style="color:#0033a0">24 meses</span></label>
+        <input type="range" id="plazo" min="6" max="60" step="1" value="24" style="width:100%;accent-color:#ff6b00">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#8a97b5"><span>6 meses</span><span>60 meses</span></div>
+      </div>
+      <div style="background:#eef3fc;border-radius:16px;padding:20px;margin-top:8px">
+        <p style="font-size:13px;color:#4a5568">Tu cuota mensual sería de</p>
+        <p id="cuota" style="font-size:38px;font-weight:800;color:#0033a0;margin:2px 0 12px">S/ 0.00</p>
+        <div class="ax-row" style="font-size:13px;color:#4a5568">
+          <div>Total a pagar<br><b id="total" style="color:#1a1a2e;font-size:15px"></b></div>
+          <div>Intereses<br><b id="inter" style="color:#1a1a2e;font-size:15px"></b></div>
+        </div>
+      </div>
+      <p class="ax-note">Cálculo referencial con una TEA de ejemplo del 18 %. No constituye una oferta ni incluye seguros, comisiones o gastos.</p>
+    </section>
+
+    <section class="ax-card">
+      <span class="ax-tag">¿Califico para un préstamo?</span>
+      <h2>Descúbrelo en simples pasos</h2>
+      <form id="frm" novalidate>
+        <div class="ax-field">
+          <label for="ing">Tus ingresos mensuales (S/)</label>
+          <input class="ax-input" id="ing" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Ej. 3500">
+          <p class="ax-error">Ingresa tus ingresos mensuales.</p>
+        </div>
+        <div class="ax-field">
+          <label for="dni">DNI</label>
+          <input class="ax-input" id="dni" type="text" inputmode="numeric" maxlength="8" autocomplete="off">
+          <p class="ax-error">El DNI tiene 8 dígitos.</p>
+        </div>
+        <button type="submit" class="ax-btn block">Ver si califico</button>
+      </form>
+      <div class="ax-ok" id="ok" style="margin-top:18px"></div>
+      <ul class="ax-list" style="margin:20px 0 0">
+        <li><span class="tick">✓</span> Evaluación referencial: tu cuota no debería pasar del 40 % de tus ingresos.</li>
+        <li><span class="tick">✓</span> Proceso 100 % online desde la web o la app.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="ax-footer">
+  <span>Trabajo académico de Diseño y Desarrollo Web. Sitio de demostración inspirado en viabcp.com; no se envía ni se guarda ningún dato.</span>
+  <a href="index.html">← Volver al inicio</a>
+</footer>
+<script>
+
+function setErr(input, bad){ var f=input.closest('.ax-field'); if(f) f.classList.toggle('has-error', bad); return bad; }
+function onlyDigits(el, max){ el.addEventListener('input', function(){ el.value = el.value.replace(/\D/g,'').slice(0,max); }); }
+
+var TEA=0.18, i=Math.pow(1+TEA,1/12)-1;
+var monto=document.getElementById('monto'), plazo=document.getElementById('plazo');
+var fmt=function(n){ return 'S/ '+n.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2}); };
+var cuotaVal=0;
+function calc(){
+  var P=+monto.value, n=+plazo.value;
+  cuotaVal=P*i/(1-Math.pow(1+i,-n));
+  document.getElementById('montoTxt').textContent='S/ '+P.toLocaleString('es-PE');
+  document.getElementById('plazoTxt').textContent=n+' meses';
+  document.getElementById('cuota').textContent=fmt(cuotaVal);
+  document.getElementById('total').textContent=fmt(cuotaVal*n);
+  document.getElementById('inter').textContent=fmt(cuotaVal*n-P);
+}
+monto.addEventListener('input',calc); plazo.addEventListener('input',calc); calc();
+onlyDigits(document.getElementById('ing'),6); onlyDigits(document.getElementById('dni'),8);
+document.getElementById('frm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var ing=document.getElementById('ing'), dni=document.getElementById('dni');
+  var bad=setErr(ing, !ing.value || +ing.value<=0);
+  bad=setErr(dni, dni.value.length!==8) || bad;
+  if(bad) return;
+  var ratio=cuotaVal/(+ing.value), msg=document.getElementById('ok');
+  msg.style.background = ratio<=0.4 ? '#e8f7ee' : '#fff4e5';
+  msg.style.borderColor = ratio<=0.4 ? '#16c784' : '#ff9800';
+  msg.style.color = ratio<=0.4 ? '#0d5c3a' : '#8a4b00';
+  msg.innerHTML = ratio<=0.4
+    ? '<strong>¡Buenas noticias!</strong>Con tus ingresos, una cuota de '+fmt(cuotaVal)+' representa el '+Math.round(ratio*100)+' % y podrías calificar. (Evaluación referencial)'
+    : '<strong>Prueba con otro monto o plazo</strong>Esa cuota sería el '+Math.round(ratio*100)+' % de tus ingresos. Baja el monto o amplía el plazo para acercarte al 40 %.';
+  msg.classList.add('show');
+});
+
+</script>
+</body>
+</html>

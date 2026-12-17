@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="imagen/BCP.ico">
+<title>BCP - Sorteo Tus ahorros te premian</title>
+<link rel="stylesheet" href="aux.css">
+</head>
+<body>
+<header class="ax-header">
+  <a href="index.html" class="ax-logo"><span>&gt;</span>BCP<span>&gt;</span></a>
+  <nav class="ax-head-links">
+    <a href="index.html" class="hide-sm">Personas</a>
+    <a href="pymes.html" class="hide-sm">PyMES</a>
+    <a href="empresas.html" class="hide-sm">Empresas</a>
+    <a href="banca-internet.html" class="ax-head-btn">Banca por Internet</a>
+  </nav>
+</header>
+
+<main class="ax-main">
+  <span class="ax-tag">Sorteo</span>
+  <h1 class="ax-title">¡Tus ahorros te premian todos los días!</h1>
+  <p class="ax-lead">Sorteos de S/ 5 mil, S/ 10 mil y hasta S/ 20 mil. Regístrate y participa con tus ahorros.</p>
+
+  <div class="ax-steps" style="margin-bottom:34px">
+    <div class="ax-step" style="text-align:center"><p style="font-size:30px;font-weight:800;color:#ff6b00">S/ 5,000</p><p>Sorteo diario</p></div>
+    <div class="ax-step" style="text-align:center"><p style="font-size:30px;font-weight:800;color:#ff6b00">S/ 10,000</p><p>Sorteo semanal</p></div>
+    <div class="ax-step" style="text-align:center"><p style="font-size:30px;font-weight:800;color:#ff6b00">S/ 20,000</p><p>Gran sorteo mensual</p></div>
+  </div>
+
+  <div class="ax-grid">
+    <section class="ax-card">
+      <h2>Regístrate aquí</h2>
+      <form id="frm" novalidate>
+        <div class="ax-field">
+          <label for="nom">Nombres y apellidos</label>
+          <input class="ax-input" id="nom" type="text" autocomplete="off">
+          <p class="ax-error">Ingresa tu nombre completo.</p>
+        </div>
+        <div class="ax-row">
+          <div class="ax-field">
+            <label for="dni">DNI</label>
+            <input class="ax-input" id="dni" type="text" inputmode="numeric" maxlength="8" autocomplete="off">
+            <p class="ax-error">El DNI tiene 8 dígitos.</p>
+          </div>
+          <div class="ax-field">
+            <label for="mail">Correo electrónico</label>
+            <input class="ax-input" id="mail" type="email" autocomplete="off">
+            <p class="ax-error">Ingresa un correo válido.</p>
+          </div>
+        </div>
+        <label class="ax-check"><input type="checkbox" id="acepto"> Acepto las bases del sorteo.</label>
+        <p class="ax-error" id="errAcepto" style="margin:-10px 0 14px">Debes aceptar las bases para participar.</p>
+        <button type="submit" class="ax-btn block">Participar ahora</button>
+      </form>
+      <div class="ax-ok" id="ok"></div>
+      <p class="ax-note">Formulario de demostración: los datos no se envían ni se almacenan.</p>
+    </section>
+
+    <section class="ax-card">
+      <h2>¿Cómo participo?</h2>
+      <ul class="ax-list">
+        <li><span class="tick">1</span> Regístrate con tu DNI en este formulario.</li>
+        <li><span class="tick">2</span> Mantén tus ahorros en tu cuenta BCP.</li>
+        <li><span class="tick">3</span> Cada día, semana y mes se eligen ganadores al azar.</li>
+      </ul>
+      <p style="font-size:14px;margin-bottom:18px">¿Aún no tienes cuenta? <a href="abrir-cuenta.html" style="color:#1a56db;font-weight:700">Ábrela aquí</a>.</p>
+      <div class="ax-acc">
+        <details><summary>Bases del sorteo</summary><p>Texto ilustrativo para fines académicos: participan personas mayores de edad con DNI vigente. Los ganadores se eligen al azar entre los participantes registrados y se comunican por correo electrónico.</p></details>
+        <details><summary>¿Cuántas veces puedo participar?</summary><p>Con un solo registro participas en todos los sorteos del periodo. Registrarte más de una vez con el mismo DNI no aumenta tus oportunidades.</p></details>
+        <details><summary>¿Cómo sabré si gané?</summary><p>Te escribiremos al correo que registraste. Revisa también tu carpeta de spam.</p></details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="ax-footer">
+  <span>Trabajo académico de Diseño y Desarrollo Web. Sitio de demostración inspirado en viabcp.com; no se envía ni se guarda ningún dato.</span>
+  <a href="index.html">← Volver al inicio</a>
+</footer>
+<script>
+
+function setErr(input, bad){ var f=input.closest('.ax-field'); if(f) f.classList.toggle('has-error', bad); return bad; }
+function onlyDigits(el, max){ el.addEventListener('input', function(){ el.value = el.value.replace(/\D/g,'').slice(0,max); }); }
+
+onlyDigits(document.getElementById('dni'),8);
+document.getElementById('errAcepto').style.display='none';
+document.getElementById('frm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var nom=document.getElementById('nom'), dni=document.getElementById('dni'), mail=document.getElementById('mail'), ok=document.getElementById('acepto');
+  var bad=setErr(nom, nom.value.trim().split(/\s+/).length<2);
+  bad=setErr(dni, dni.value.length!==8) || bad;
+  bad=setErr(mail, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) || bad;
+  document.getElementById('errAcepto').style.display = ok.checked ? 'none' : 'block';
+  if(bad || !ok.checked) return;
+  var code='BCP-'+Math.random().toString(36).slice(2,8).toUpperCase();
+  var msg=document.getElementById('ok');
+  msg.innerHTML='<strong>¡Ya estás participando, '+nom.value.trim().split(/\s+/)[0]+'!</strong>Tu código de participación es <b>'+code+'</b>. Guárdalo. (Demostración)';
+  msg.classList.add('show'); this.style.display='none';
+});
+
+</script>
+</body>
+</html>
